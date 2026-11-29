@@ -6,8 +6,18 @@ import requireAuth, { requireAdmin } from "../middleware/requireAuth.js";
 const questionsRouter = Router();
 
 const DIFFICULTIES = ["intro", "easy", "medium", "hard", "expert"];
+const QUESTION_TYPES = [
+    "MCQ_SINGLE",
+    "MCQ_MULTI",
+    "SHORT_ANSWER",
+    "FLASHCARD",
+    "TRUE_FALSE",
+    "FIND_THE_BUG",
+    "CODE_OUTPUT"
+];
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 100;
+
 
 // Query params can arrive as arrays (?tag=a&tag=b), so flatten everything to one trimmed string
 function readParam(value) {
@@ -248,5 +258,239 @@ questionsRouter.delete(
     }
   }
 );
+
+questionsRouter.post("/", requireAuth, requireAdmin, async (req, res) => {
+    const {
+        question_text,
+        answer_text,
+        answer_data,
+        explanation,
+        difficulty,
+        question_type
+    } = req.body || {};
+
+    if (
+        typeof question_text !== "string" ||
+        !question_text.trim() ||
+        !difficulty ||
+        !question_type
+    ) {
+        return res.status(400).json({
+            error: "Question, difficulty and type are required"
+        });
+    }
+    if (
+        answer_text != null &&
+        typeof answer_text !== "string"
+    ) {
+        return res.status(400).json({
+            error: "Invalid answer text"
+        });
+    }
+    if (
+        answer_data != null &&
+        (typeof answer_data !== "object" || Array.isArray(answer_data))
+    ) {
+        return res.status(400).json({
+            error: "Invalid answer data"
+        });
+    }
+    if (!answer_text?.trim() && !answer_data) {
+        return res.status(400).json({
+            error: "An answer is required"
+        });
+    }
+    if (!DIFFICULTIES.includes(difficulty)) {
+        return res.status(400).json({
+            error: "Invalid difficulty"
+        });
+    }
+    if (!QUESTION_TYPES.includes(question_type)) {
+        return res.status(400).json({
+            error: "Invalid question type"
+        });
+    }
+    if (explanation != null && typeof explanation !== "string") {
+        return res.status(400).json({
+            error: "Invalid explanation"
+        });
+    }
+    try {
+        const result = await pool.query(
+            `INSERT INTO questions (
+                question_text,
+                answer_text,
+                answer_data,
+                explanation,
+                difficulty,
+                question_type
+            )
+            VALUES ($1, $2, $3, $4, $5, $6)
+            RETURNING *`,
+            [
+                question_text.trim(),
+                answer_text || null,
+                answer_data ? JSON.stringify(answer_data) : null,
+                explanation || null,
+                difficulty,
+                question_type
+            ]
+        );
+        return res.status(201).json({
+            message: "Question created successfully",
+            question: result.rows[0]
+        });
+    } catch (error) {
+        console.error("Error creating question:", error);
+
+        return res.status(500).json({
+            error: "Could not create question"
+        });
+    }
+});
+
+questionsRouter.put("/:id", requireAuth, requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    const {
+        question_text,
+        answer_text,
+        answer_data,
+        explanation,
+        difficulty,
+        question_type
+    } = req.body || {};
+    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+        return res.status(400).json({
+            error: "Invalid question ID"
+        });
+    }
+    if (
+        typeof question_text !== "string" ||
+        !question_text.trim() ||
+        !difficulty ||
+        !question_type
+    ) {
+        return res.status(400).json({
+            error: "Question, difficulty and type are required"
+        });
+    }
+    if (
+        answer_text != null &&
+        typeof answer_text !== "string"
+    ) {
+        return res.status(400).json({
+            error: "Invalid answer text"
+        });
+    }
+    if (
+        answer_data != null &&
+        (typeof answer_data !== "object" || Array.isArray(answer_data))
+    ) {
+        return res.status(400).json({
+            error: "Invalid answer data"
+        });
+    }
+    if (!answer_text?.trim() && !answer_data) {
+        return res.status(400).json({
+            error: "An answer is required"
+        });
+    }
+    if (!DIFFICULTIES.includes(difficulty)) {
+        return res.status(400).json({
+            error: "Invalid difficulty"
+        });
+    }
+    if (!QUESTION_TYPES.includes(question_type)) {
+        return res.status(400).json({
+            error: "Invalid question type"
+        });
+    }
+    if (explanation != null && typeof explanation !== "string") {
+        return res.status(400).json({
+            error: "Invalid explanation"
+        });
+    }
+    try {
+        const result = await pool.query(
+            `UPDATE questions
+             SET question_text = $1,
+                 answer_text = $2,
+                 answer_data = $3,
+                 explanation = $4,
+                 difficulty = $5,
+                 question_type = $6
+             WHERE id = $7
+             RETURNING *`,
+            [
+                question_text.trim(),
+                answer_text || null,
+                answer_data ? JSON.stringify(answer_data) : null,
+                explanation || null,
+                difficulty,
+                question_type,
+                id
+            ]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Question not found"
+            });
+        }
+        return res.json({
+            message: "Question updated successfully",
+            question: result.rows[0]
+        });
+    } catch (error) {
+        console.error("Error updating question:", error);
+        return res.status(500).json({
+            error: "Could not update question"
+        });
+    }
+});
+
+questionsRouter.delete("/:id", requireAuth, requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+        return res.status(400).json({
+            error: "Invalid question ID"
+        });
+    }
+    try {
+        const client = await pool.connect();
+        try {
+            await client.query("BEGIN");
+            await client.query(
+                "DELETE FROM question_tags WHERE question_id = $1",
+                [id]
+            );
+            const result = await client.query(
+                "DELETE FROM questions WHERE id = $1 RETURNING id",
+                [id]
+            );
+            if (result.rowCount === 0) {
+                await client.query("ROLLBACK");
+                return res.status(404).json({
+                    error: "Question not found"
+                });
+            }
+            await client.query("COMMIT");
+            return res.json({
+                message: "Question deleted successfully"
+            });
+        } catch (error) {
+            await client.query("ROLLBACK");
+            throw error;
+        } finally {
+            client.release();
+        }
+    } catch (error) {
+        console.error("Error deleting question:", error);
+
+        return res.status(500).json({
+            error: "Could not delete question"
+        });
+    }
+});
 
 export default questionsRouter;
