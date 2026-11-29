@@ -70,7 +70,7 @@ loginRouter.post("/logout", (req, res) => {
 loginRouter.get("/me", async (req, res) => {
     if (!req.session.userId) return res.status(401).json({ error: "not logged in"});
     const result = await pool.query(
-        "SELECT id, username, email FROM users WHERE id = $1",
+        "SELECT id, username, email, role FROM users WHERE id = $1",
         [req.session.userId]
     );
     const user = result.rows[0];

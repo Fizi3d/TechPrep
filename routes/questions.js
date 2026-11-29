@@ -493,4 +493,45 @@ questionsRouter.delete("/:id", requireAuth, requireAdmin, async (req, res) => {
     }
 });
 
+
+questionsRouter.get("/:id", requireAuth, requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+        return res.status(400).json({
+            error: "Invalid question ID"
+        });
+    }
+    try {
+        const result = await pool.query(
+            "SELECT * FROM questions WHERE id = $1",
+            [id]
+        );
+        if (result.rowCount === 0) {
+            return res.status(404).json({
+                error: "Question not found"
+            });
+        }
+        const tags = await pool.query(
+            `SELECT t.id, t.name
+             FROM tags t
+             JOIN question_tags qt ON t.id = qt.tag_id
+             WHERE qt.question_id = $1
+             ORDER BY t.name`,
+            [id]
+        );
+        return res.json({
+            question: result.rows[0],
+            tags: tags.rows
+        });
+    } catch (error) {
+        console.error("Error loading question:", error);
+
+        return res.status(500).json({
+            error: "Could not load question"
+        });
+    }
+});
+
+
 export default questionsRouter;
