@@ -59,3 +59,23 @@ CREATE TABLE IF NOT EXISTS job_description_tags (
   tag_id INT NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
   PRIMARY KEY (job_id, tag_id)
 );
+
+ALTER TABLE job_descriptions
+ADD COLUMN IF NOT EXISTS link TEXT;
+
+ALTER TABLE job_descriptions
+ADD COLUMN IF NOT EXISTS notes TEXT;
+
+ALTER TABLE job_descriptions
+ADD COLUMN IF NOT EXISTS status VARCHAR(30)
+NOT NULL DEFAULT 'saved'
+CHECK (
+    status IN (
+        'saved',
+        'preparing',
+        'applied',
+        'interviewing',
+        'accepted',
+        'rejected'
+    )
+);
