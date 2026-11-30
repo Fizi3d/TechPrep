@@ -180,7 +180,10 @@ const { items, summary } = buildPrepPlan(["React", "JavaScript", "teamwork"], qu
 8. Not enough behavioral questions: technical questions take the spare slots. Not enough technical questions: extra matched behavioral questions take them; otherwise the plan is shorter than requested. A posting with no tags gets an empty plan.
 9. The plan lists technical questions, then behavioral, each from easier to harder.
 
-The unit tests need no database: `node --test tests/test-matching.js`.
+The unit tests need no database: run `npm run test:unit`. CI runs them as a separate step on every pull request.
+
+- `tests/test-matching.js` - examples for each rule: scoring, ties, empty tags, not enough questions, options
+- `tests/test-matching-properties.js` - checks the rules hold for 300 generated question banks, that input order never changes the plan, and runs the algorithm on the real question files in `db/data`
 
 ## Tags Routes
 
