@@ -85,9 +85,18 @@ export async function findPlan(db, jobId) {
                 FROM question_tags qt
                 JOIN tags t ON t.id = qt.tag_id
                 WHERE qt.question_id = q.id
-            ), '{}') AS tags
+            ), '{}') AS tags,
+            COALESCE(latest.status, 'not_started') AS status,
+            (SELECT COUNT(*)::int FROM attempts a WHERE a.plan_item_id = i.id) AS attempt_count
         FROM prep_plan_items i
         JOIN questions q ON q.id = i.question_id
+        -- an item's status is the status of its most recently saved attempt
+        LEFT JOIN LATERAL (
+            SELECT a.status FROM attempts a
+            WHERE a.plan_item_id = i.id
+            ORDER BY a.updated_at DESC, a.id DESC
+            LIMIT 1
+        ) latest ON true
         WHERE i.plan_id = $1
         ORDER BY i.position`,
         [plan.id]
@@ -99,6 +108,8 @@ export async function findPlan(db, jobId) {
         category: row.category,
         score: row.score,
         matchedTags: row.matched_tags,
+        status: row.status,
+        attemptCount: row.attempt_count,
         question: {
             id: row.question_id,
             question_text: row.question_text,

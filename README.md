@@ -66,6 +66,7 @@ The original question content is preserved and imported into our PostgreSQL data
 - `question_tags` - Connects questions with their tags.
 - `prep_plans` - One prep plan per job description.
 - `prep_plan_items` - The ordered questions in each prep plan.
+- `attempts` - Practice attempts on plan items (status, notes, STAR answers).
 
 ## Auth Routes
 `path` represents the base url being hosted by the server
@@ -256,6 +257,7 @@ Optional body: `{ "size": 15, "behavioralShare": 0.3 }`
     "items": [
       {
         "id": 1, "position": 1, "category": "technical", "score": 1, "matchedTags": ["react"],
+        "status": "in_progress", "attemptCount": 2,
         "question": { "id": 12, "question_text": "...", "answer_text": "...", "answer_data": {}, "explanation": "...",
                       "difficulty": "easy", "question_type": "SHORT_ANSWER", "tags": ["React", "lifting-state"] }
       }
@@ -264,9 +266,49 @@ Optional body: `{ "size": 15, "behavioralShare": 0.3 }`
 }
 ```
 
-Items are ordered technical first, then behavioral, each from easier to harder. `uncoveredTags` lists job tags no question in the plan covers.
+Items are ordered technical first, then behavioral, each from easier to harder. `uncoveredTags` lists job tags no question in the plan covers. An item's `status` is the status of its most recently saved attempt (`not_started` if it has none).
 
 Run the tests with the server running: `node tests/test-plans.js`.
+
+## Attempts Routes
+
+Record practice on a prep plan item. Users can only see and change attempts on their own plans; anyone else gets 404. An item can have many attempts, and each one can be edited later.
+
+| Method | Path | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/plan-items/:itemId/attempts` | Logged-in user | Attempts for a plan item, newest first |
+| `POST` | `/api/plan-items/:itemId/attempts` | Logged-in user | Records a new attempt (201) |
+| `PUT` | `/api/attempts/:attemptId` | Logged-in user | Edits an attempt; only the fields sent change |
+| `DELETE` | `/api/attempts/:attemptId` | Logged-in user | Deletes an attempt |
+
+Body for `POST` and `PUT` (every field optional; `POST` defaults `status` to `in_progress`):
+
+```
+{
+  "status": "in_progress",
+  "notes": "Review useEffect cleanup",
+  "star": { "situation": "...", "task": "...", "action": "...", "result": "..." }
+}
+```
+
+- `status` is one of `not_started`, `in_progress`, `solved`
+- `notes` and each STAR field are text up to 10,000 characters; an empty string clears the field
+- `star` (Situation, Task, Action, Result) is only allowed on behavioral items; send `"star": null` to clear it
+- Item ids come from `GET /api/jobs/:jobId/plan`
+
+Response:
+```
+{
+  "attempt": {
+    "id": 1, "planItemId": 7, "status": "in_progress", "notes": "...",
+    "star": null, "createdAt": "...", "updatedAt": "..."
+  }
+}
+```
+
+Attempts stay when the plan is regenerated, as long as their question is still in the plan. Deleting a job description deletes its plan and attempts.
+
+Run the tests with the server running: `node tests/test-attempts.js`.
 
 
 ### Get all tags

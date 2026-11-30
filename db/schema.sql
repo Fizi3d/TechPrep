@@ -84,3 +84,22 @@ CREATE TABLE IF NOT EXISTS prep_plan_items (
   UNIQUE (plan_id, position),
   UNIQUE (plan_id, question_id)
 );
+
+-- practice attempts on a prep plan item: status, notes, and STAR answers for behavioral questions
+CREATE TABLE IF NOT EXISTS attempts (
+  id SERIAL PRIMARY KEY,
+  plan_item_id INT NOT NULL REFERENCES prep_plan_items(id) ON DELETE CASCADE,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status VARCHAR(20) NOT NULL DEFAULT 'in_progress'
+    CHECK (status IN ('not_started', 'in_progress', 'solved')),
+  notes TEXT,
+  star_situation TEXT,
+  star_task TEXT,
+  star_action TEXT,
+  star_result TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_attempts_plan_item_id ON attempts(plan_item_id);
+CREATE INDEX IF NOT EXISTS idx_attempts_user_id ON attempts(user_id);

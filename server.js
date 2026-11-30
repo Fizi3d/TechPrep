@@ -8,6 +8,7 @@ import tagsRouter from "./routes/tags.js";
 import questionsRouter from "./routes/questions.js";
 import jobsRouter from "./routes/jobs.js";
 import plansRouter from "./routes/plans.js";
+import attemptsRouter from "./routes/attempts.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,6 +36,7 @@ app.use("/api/questions", questionsRouter);
 app.use("/api/tags", tagsRouter);
 app.use("/api/jobs", jobsRouter);
 app.use("/api/jobs", plansRouter);
+app.use("/api", attemptsRouter);
 
 app.get("/api/health", (req, res) => {
     res.json({
