@@ -310,6 +310,32 @@ Attempts stay when the plan is regenerated, as long as their question is still i
 
 Run the tests with the server running: `node tests/test-attempts.js`.
 
+## Progress Routes
+
+Completion per job description and per category (technical / behavioral). An item counts as complete when its latest attempt is `solved`; items with no attempts are `notStarted`. `percentComplete` is `solved / total`, rounded down to a whole number.
+
+| Method | Path | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/progress` | Logged-in user | Every job description of the user (newest first) plus overall totals |
+| `GET` | `/api/jobs/:jobId/progress` | Logged-in user | One job description (404 if it is not the user's) |
+
+Response for `/api/jobs/:jobId/progress` (each entry in `jobs` of `/api/progress` has the same shape):
+
+```
+{
+  "jobId": 4, "title": "Frontend Engineer", "company": "...", "hasPlan": true,
+  "total": 15, "solved": 6, "inProgress": 3, "notStarted": 6, "percentComplete": 40,
+  "byCategory": {
+    "technical":  { "total": 10, "solved": 4, "inProgress": 2, "notStarted": 4, "percentComplete": 40 },
+    "behavioral": { "total": 5,  "solved": 2, "inProgress": 1, "notStarted": 2, "percentComplete": 40 }
+  }
+}
+```
+
+`/api/progress` returns `{ "overall": { ...same counts and byCategory... }, "jobs": [ ... ] }`. A job without a plan has `hasPlan: false` and zero counts.
+
+Run the tests: `node --test tests/test-progress-unit.js` (no database) and, with the server running, `node tests/test-progress.js`.
+
 
 ### Get all tags
 
