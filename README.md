@@ -64,6 +64,9 @@ The original question content is preserved and imported into our PostgreSQL data
 - `questions` - Stores interview questions and answers.
 - `tags` - Stores technologies and question topics.
 - `question_tags` - Connects questions with their tags.
+- `prep_plans` - One prep plan per job description.
+- `prep_plan_items` - The ordered questions in each prep plan.
+- `attempts` - Practice attempts on plan items (status, notes, STAR answers).
 
 ## Auth Routes
 `path` represents the base url being hosted by the server
@@ -148,6 +151,37 @@ Invalid parameters return 400 with `{ "error": "..." }`.
 Run the test suite with `npm test` (uses the database from your `.env`).
 A separate server process is needed for tests regarding server behavior.
 
+## Prep Plan Matching
+
+`lib/matching.js` picks the questions to practice for a job posting. It is a pure function with no database access, and the same input always gives the same plan.
+
+```js
+import pool from "./db.js";
+import { buildPrepPlan, loadQuestionsForMatching } from "./lib/matching.js";
+
+const questions = await loadQuestionsForMatching(pool);
+const { items, summary } = buildPrepPlan(["React", "JavaScript", "teamwork"], questions, {
+    size: 15,              // questions in the plan (1-100), default 15
+    behavioralShare: 0.3   // share of behavioral questions (0-1), default 0.3
+});
+// items:   [{ position, questionId, category, difficulty, score, matchedTags }]
+// summary: { requestedSize, size, postingTags, technical, behavioral, unmatchedBehavioral, uncoveredTags }
+```
+
+### Scoring rules
+
+1. Tags are compared case-insensitively.
+2. A question's **score** is how many of its tags are also posting tags. Score 0 means unmatched.
+3. Ranking: higher score first, then higher **focus** (score divided by the question's tag count), then lower question id.
+4. Questions with type `BEHAVIORAL` are behavioral; every other type is technical. By default 30% of the plan is behavioral.
+5. Each category is spread over difficulty: 30% easier (intro/easy), 40% medium, 30% harder (hard/expert). If a level runs out, the best questions from other levels fill its slots.
+6. **Coverage:** questions are picked one at a time, taking turns between difficulty levels. Each matched tag is worth `1 / (1 + times that tag is already in the plan)`, so every posting tag gets a turn before one tag fills the plan. Ties fall back to the ranking in rule 3.
+7. Technical slots only use matched questions. Behavioral slots use matched questions first, then unmatched ones, since every interview has a behavioral round.
+8. Not enough behavioral questions: technical questions take the spare slots. Not enough technical questions: extra matched behavioral questions take them; otherwise the plan is shorter than requested. A posting with no tags gets an empty plan.
+9. The plan lists technical questions, then behavioral, each from easier to harder.
+
+The unit tests need no database: `node --test tests/test-matching.js`.
+
 ## Tags Routes
 
 All tag routes require a logged-in user session. Creating and deleting tags require an admin role.
@@ -192,6 +226,89 @@ Response (201):
   "job": { "id": 1, "title": "...", "company": "...", "content": "...", "created_at": "..." }
 }
 ```
+
+## Prep Plan Routes
+
+A job description has at most one prep plan, built from its tags by the matching rules above. Users can only access plans for their own job descriptions; anyone else gets 404.
+
+| Method | Path | Access | Description |
+|---|---|---|---|
+| `POST` | `/api/jobs/:jobId/plan` | Logged-in user | Generates the plan (201), or regenerates it if one exists (200) |
+| `GET` | `/api/jobs/:jobId/plan` | Logged-in user | Returns the stored plan with question details |
+
+### Generate or regenerate a plan
+
+`POST /api/jobs/:jobId/plan`
+
+Optional body: `{ "size": 15, "behavioralShare": 0.3 }`
+
+- `size` is 1-100, `behavioralShare` is 0-1. Values not given keep the plan's saved values (or the defaults, 15 and 0.3, the first time).
+- The job description needs at least one tag, otherwise 400.
+- Regenerating updates the plan's items: questions that stay keep their item (and its practice attempts), questions that drop out are removed. The same tags and question bank always give the same plan, so regenerate after changing the job's tags or when new questions are added.
+
+### Response (`GET`, and `plan` in the `POST` response)
+
+```
+{
+  "plan": {
+    "id": 1, "jobId": 4, "size": 15, "behavioralShare": 0.3,
+    "createdAt": "...", "updatedAt": "...",
+    "summary": { "total": 15, "technical": 10, "behavioral": 5, "uncoveredTags": [] },
+    "items": [
+      {
+        "id": 1, "position": 1, "category": "technical", "score": 1, "matchedTags": ["react"],
+        "status": "in_progress", "attemptCount": 2,
+        "question": { "id": 12, "question_text": "...", "answer_text": "...", "answer_data": {}, "explanation": "...",
+                      "difficulty": "easy", "question_type": "SHORT_ANSWER", "tags": ["React", "lifting-state"] }
+      }
+    ]
+  }
+}
+```
+
+Items are ordered technical first, then behavioral, each from easier to harder. `uncoveredTags` lists job tags no question in the plan covers. An item's `status` is the status of its most recently saved attempt (`not_started` if it has none).
+
+Run the tests with the server running: `node tests/test-plans.js`.
+
+## Attempts Routes
+
+Record practice on a prep plan item. Users can only see and change attempts on their own plans; anyone else gets 404. An item can have many attempts, and each one can be edited later.
+
+| Method | Path | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/plan-items/:itemId/attempts` | Logged-in user | Attempts for a plan item, newest first |
+| `POST` | `/api/plan-items/:itemId/attempts` | Logged-in user | Records a new attempt (201) |
+| `PUT` | `/api/attempts/:attemptId` | Logged-in user | Edits an attempt; only the fields sent change |
+| `DELETE` | `/api/attempts/:attemptId` | Logged-in user | Deletes an attempt |
+
+Body for `POST` and `PUT` (every field optional; `POST` defaults `status` to `in_progress`):
+
+```
+{
+  "status": "in_progress",
+  "notes": "Review useEffect cleanup",
+  "star": { "situation": "...", "task": "...", "action": "...", "result": "..." }
+}
+```
+
+- `status` is one of `not_started`, `in_progress`, `solved`
+- `notes` and each STAR field are text up to 10,000 characters; an empty string clears the field
+- `star` (Situation, Task, Action, Result) is only allowed on behavioral items; send `"star": null` to clear it
+- Item ids come from `GET /api/jobs/:jobId/plan`
+
+Response:
+```
+{
+  "attempt": {
+    "id": 1, "planItemId": 7, "status": "in_progress", "notes": "...",
+    "star": null, "createdAt": "...", "updatedAt": "..."
+  }
+}
+```
+
+Attempts stay when the plan is regenerated, as long as their question is still in the plan. Deleting a job description deletes its plan and attempts.
+
+Run the tests with the server running: `node tests/test-attempts.js`.
 
 
 ### Get all tags
