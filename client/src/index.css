@@ -182,121 +182,204 @@ h2 {
   font-weight: 600;
 }
 
-.button-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
 
-.filters {
+/* Job posting management - T22 and T23 */
+
+.job-summary {
   display: grid;
-  grid-template-columns: 2fr repeat(3, 1fr) auto;
-  gap: 0.75rem;
-  align-items: end;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.filters label {
+.job-summary .card {
+  margin-bottom: 0;
+}
+
+.job-summary span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.job-summary h2 {
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.job-toolbar {
   display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.85rem;
-  font-weight: 600;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.job-toolbar input {
+  flex: 1;
   min-width: 0;
 }
 
-.filters input,
-.filters select {
-  padding: 0.5rem 0.75rem;
+.job-toolbar input,
+.job-toolbar select,
+.job-form select,
+.job-form textarea,
+.job-actions select {
+  padding: 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
   background: var(--surface);
+  color: var(--text);
   font: inherit;
-  font-weight: 400;
-  min-width: 0;
-  height: 2.5rem;
 }
 
-.filters .button {
-  height: 2.5rem;
+.job-form {
+  border: 2px solid var(--accent);
 }
 
-@media (max-width: 720px) {
-  .filters {
-    grid-template-columns: 1fr;
-  }
+.job-form h2 {
+  color: var(--accent);
 }
 
-.result-count {
-  margin-bottom: 0.75rem;
+.job-form h3 {
+  margin: 0 0 5px;
 }
 
-.results.is-loading {
-  opacity: 0.6;
+.job-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
 }
 
-.question-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
+.job-form textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
 }
 
-.question-text {
-  margin: 0 0 0.75rem;
-  white-space: pre-wrap;
-}
-
-.tag-list {
+.job-tag-picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
 }
 
-.tag-chip {
-  padding: 0.15rem 0.6rem;
+.job-form .job-tag-option {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.8rem;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: normal;
   cursor: pointer;
 }
 
-.tag-chip:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.badge-intro,
-.badge-easy {
-  background: #e3f4e8;
-  color: #1e7a3c;
-}
-
-.badge-medium {
-  background: #fff4dc;
-  color: #8a5a00;
-}
-
-.badge-hard,
-.badge-expert {
-  background: #fde7e7;
-  color: #b42318;
-}
-
-.empty-results {
+.job-card-header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: 10px;
 }
 
-.pagination {
+.job-card-header h2 {
+  font-size: 19px;
+}
+
+.job-description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.job-notes {
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.job-notes p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+}
+
+.job-tags {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.job-date {
+  font-size: 13px;
+}
+
+.job-actions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.job-delete-button {
+  background: #c62828;
+}
+
+.job-secondary-button {
+  background: #64748b;
+}
+
+.job-status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.job-status-saved {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.job-status-preparing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.job-status-applied {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.job-status-interviewing {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.job-status-accepted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.job-status-rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 650px) {
+  .job-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .job-toolbar {
+    flex-direction: column;
+  }
+
+  .job-form-grid {
+    grid-template-columns: 1fr;
+  }
 }
