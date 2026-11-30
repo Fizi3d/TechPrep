@@ -188,13 +188,28 @@ plansRouter.post("/:jobId/plan", requireAuth, async (req, res) => {
         );
         const { id: planId, created } = planResult.rows[0];
 
-        await client.query("DELETE FROM prep_plan_items WHERE plan_id = $1", [planId]);
+        // Regenerate keeps the item rows (and anything attached to them, like attempts)
+        // for questions that stay in the plan, and only removes questions that dropped out.
+        // Move existing positions out of the way first so the new positions never collide.
+        await client.query(
+            "UPDATE prep_plan_items SET position = -id WHERE plan_id = $1",
+            [planId]
+        );
+        await client.query(
+            "DELETE FROM prep_plan_items WHERE plan_id = $1 AND NOT (question_id = ANY($2::int[]))",
+            [planId, items.map((item) => item.questionId)]
+        );
         await client.query(
             `INSERT INTO prep_plan_items (plan_id, question_id, position, category, score, matched_tags)
             SELECT $1, item.question_id, item.position, item.category, item.score,
                 ARRAY(SELECT json_array_elements_text(item.matched_tags))
             FROM json_to_recordset($2::json)
-                AS item(question_id INT, position INT, category TEXT, score INT, matched_tags JSON)`,
+                AS item(question_id INT, position INT, category TEXT, score INT, matched_tags JSON)
+            ON CONFLICT (plan_id, question_id) DO UPDATE
+                SET position = EXCLUDED.position,
+                    category = EXCLUDED.category,
+                    score = EXCLUDED.score,
+                    matched_tags = EXCLUDED.matched_tags`,
             [planId, JSON.stringify(items.map((item) => ({
                 question_id: item.questionId,
                 position: item.position,

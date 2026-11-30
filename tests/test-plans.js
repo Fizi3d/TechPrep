@@ -121,10 +121,19 @@ async function testPlansApi() {
         check("regenerate keeps the same plan id", again.data?.plan.id === plan.id);
         check("same tags give the same plan",
             JSON.stringify(questionIds(again.data.plan)) === JSON.stringify(questionIds(plan)));
+        check("regenerate keeps the same item rows",
+            JSON.stringify(again.data.plan.items.map((item) => item.id)) === JSON.stringify(plan.items.map((item) => item.id)));
 
         const smaller = await owner("POST", `/api/jobs/${jobId}/plan`, { size: 6, behavioralShare: 0.5 });
         check("regenerate with options uses them",
             smaller.status === 200 && smaller.data.plan.items.length === 6 && smaller.data.plan.summary.behavioral === 3);
+        const itemIdByQuestion = new Map(plan.items.map((item) => [item.question.id, item.id]));
+        check("questions that stay in the plan keep their item id",
+            smaller.data.plan.items.some((item) => itemIdByQuestion.has(item.question.id))
+            && smaller.data.plan.items.every((item) =>
+                !itemIdByQuestion.has(item.question.id) || itemIdByQuestion.get(item.question.id) === item.id));
+        check("positions still run 1..n after regenerate",
+            smaller.data.plan.items.every((item, index) => item.position === index + 1));
         const keep = await owner("POST", `/api/jobs/${jobId}/plan`);
         check("regenerate without options keeps the saved size and share",
             keep.data?.plan.size === 6 && keep.data?.plan.behavioralShare === 0.5 && keep.data.plan.items.length === 6);
@@ -159,4 +168,4 @@ async function testPlansApi() {
     }
 }
 
-testPlansApi();
+await testPlansApi();

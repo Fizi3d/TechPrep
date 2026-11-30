@@ -243,7 +243,7 @@ Optional body: `{ "size": 15, "behavioralShare": 0.3 }`
 
 - `size` is 1-100, `behavioralShare` is 0-1. Values not given keep the plan's saved values (or the defaults, 15 and 0.3, the first time).
 - The job description needs at least one tag, otherwise 400.
-- Regenerating replaces the plan's items. The same tags and question bank always give the same plan, so regenerate after changing the job's tags or when new questions are added.
+- Regenerating updates the plan's items: questions that stay keep their item (and its practice attempts), questions that drop out are removed. The same tags and question bank always give the same plan, so regenerate after changing the job's tags or when new questions are added.
 
 ### Response (`GET`, and `plan` in the `POST` response)
 
