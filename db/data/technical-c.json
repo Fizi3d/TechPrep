@@ -1,0 +1,148 @@
+
+{
+  "questions": [
+    {
+      "id": "tech-c-001",
+      "prompt": "Which CSS layout system would you use to arrange navigation buttons in a horizontal row?",
+      "answer": "Flexbox, using display: flex.",
+      "explanation": "Flexbox provides a convenient way to arrange elements along a single axis.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["CSS", "Frontend Development", "Flexbox"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+    },
+    {
+      "id": "tech-c-002",
+      "prompt": "How can you center a child element horizontally and vertically inside a flex container with the default flex direction?",
+      "answer": "Use justify-content: center and align-items: center.",
+      "explanation": "These properties control alignment along the main and cross axes of a flex container.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["CSS", "Flexbox", "Frontend Development"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+    },
+    {
+      "id": "tech-c-003",
+      "prompt": "Why might flex items overflow their container when the browser window becomes smaller?",
+      "answer": "The items may have minimum sizes that prevent sufficient shrinking, and wrapping may not be enabled.",
+      "explanation": "Flex item sizing and wrapping determine how elements respond to limited available space.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["CSS", "Flexbox", "Responsive Design"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+    },
+    {
+      "id": "tech-c-004",
+      "prompt": "Two CSS rules from the same cascade layer target an element with conflicting colors. One uses an ID selector and the other uses a class selector. Assuming equal importance, which selector has greater specificity?",
+      "answer": "The ID selector.",
+      "explanation": "An ID selector contributes more specificity than a class selector.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["CSS", "Selectors", "Specificity"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity"
+    },
+    {
+      "id": "tech-c-005",
+      "prompt": "Why might a development team use Docker to distribute its backend application?",
+      "answer": "To package the application and its dependencies into a consistent environment.",
+      "explanation": "Containers help reduce differences between development and deployment environments.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Docker", "Backend Development", "DevOps"],
+      "source_name": "Docker Documentation",
+      "source_url": "https://docs.docker.com/learn/content/what-is-a-container/"
+    },
+    {
+      "id": "tech-c-006",
+      "prompt": "What is the difference between a Docker image and a Docker container?",
+      "answer": "An image contains the packaged application and dependencies, while a container is an instance created from that image.",
+      "explanation": "Multiple containers can be created from the same image.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Docker", "Containers", "DevOps"],
+      "source_name": "Docker Documentation",
+      "source_url": "https://docs.docker.com/learn/content/what-is-a-container/"
+    },
+    {
+      "id": "tech-c-007",
+      "prompt": "Why are containers generally more lightweight than traditional virtual machines?",
+      "answer": "Containers share the operating system kernel instead of requiring a separate guest operating system for each application.",
+      "explanation": "Process isolation allows containers to run without the overhead of a complete guest operating system.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Docker", "Containers", "Operating Systems"],
+      "source_name": "Docker Documentation",
+      "source_url": "https://docs.docker.com/learn/content/what-is-a-container/"
+    },
+    {
+      "id": "tech-c-008",
+      "prompt": "You need to develop a new feature without modifying the main branch directly. What should you create in Git?",
+      "answer": "A separate feature branch.",
+      "explanation": "Branches allow developers to work independently before integrating their changes.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Git", "Version Control", "Software Development"],
+      "source_name": "Git Documentation",
+      "source_url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+    },
+    {
+      "id": "tech-c-009",
+      "prompt": "What is the difference between git add and git commit?",
+      "answer": "git add stages changes for the next commit, while git commit records the staged changes in the repository history.",
+      "explanation": "The staging area lets developers select which changes belong in a commit.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Git", "Version Control", "Software Development"],
+      "source_name": "Git Documentation",
+      "source_url": "https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository"
+    },
+    {
+      "id": "tech-c-010",
+      "prompt": "Two developers modify the same section of a file on separate Git branches. What may happen when their branches are merged?",
+      "answer": "A merge conflict may occur and require manual resolution.",
+      "explanation": "Git may need a developer to decide how incompatible changes should be combined.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Git", "Version Control", "Merge Conflicts"],
+      "source_name": "Git Documentation",
+      "source_url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+    },
+    {
+      "id": "tech-c-011",
+      "prompt": "A React component updates its state three times using setCount(count + 1) inside the same event handler. Why might the counter increase only once?",
+      "answer": "Each update uses the same state snapshot. Use setCount(previous => previous + 1) to calculate each update from the previous queued value.",
+      "explanation": "React batches state updates, and updater functions allow multiple updates to be calculated in sequence.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["React", "JavaScript", "State"],
+      "source_name": "React Documentation",
+      "source_url": "https://react.dev/learn/queueing-a-series-of-state-updates"
+    },
+    {
+      "id": "tech-c-012",
+      "prompt": "Why can a JavaScript function continue accessing variables from its outer function after the outer function has finished executing?",
+      "answer": "Because of closures, which allow a function to retain access to its lexical environment.",
+      "explanation": "A closure preserves access to variables from the scope where the function was created.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["JavaScript", "Closures", "Scope"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+    },
+    {
+      "id": "tech-c-013",
+      "prompt": "How can TypeScript determine which properties are available when a variable belongs to a discriminated union?",
+      "answer": "Check a shared literal property to narrow the variable to a specific member of the union.",
+      "explanation": "TypeScript uses control flow analysis and discriminant properties to determine the appropriate type.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["TypeScript", "Type Safety", "Union Types"],
+      "source_name": "TypeScript Handbook",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    }
+  ]
+}

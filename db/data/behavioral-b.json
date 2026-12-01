@@ -1,0 +1,280 @@
+
+{
+  "questions": [
+    {
+      "id": "beh-b-001",
+      "prompt": "Describe a time when you had multiple project deadlines during the same week.",
+      "answer": "Situation: Describe the competing deadlines. Task: Explain your responsibilities. Action: Discuss how you prioritized and scheduled your work. Result: Explain whether you completed your commitments.",
+      "explanation": "Demonstrate time management and prioritization.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Time Management", "Prioritization"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+    },
+    {
+      "id": "beh-b-002",
+      "prompt": "Describe a project that took significantly longer than you originally estimated.",
+      "answer": "Situation: Describe the project and initial estimate. Task: Explain your expected deliverables. Action: Discuss how you adjusted your schedule. Result: Explain what you learned about estimating future work.",
+      "explanation": "Show realistic planning and the ability to adjust expectations.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Time Management", "Project Management"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+    },
+    {
+      "id": "beh-b-003",
+      "prompt": "Describe a time when you had to choose between completing an important feature and fixing several smaller bugs.",
+      "answer": "Situation: Describe the competing tasks. Task: Explain the available time and requirements. Action: Discuss how you evaluated their importance and risks. Result: Explain the impact of your decision.",
+      "explanation": "Demonstrate prioritization and awareness of project requirements.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Prioritization", "Decision Making"],
+      "source_name": "Northeastern University",
+      "source_url": "https://careers.northeastern.edu/resources/interview-type-behavioral-and-situational/"
+    },
+    {
+      "id": "beh-b-004",
+      "prompt": "Describe a time when breaking a large assignment into smaller tasks helped you complete it.",
+      "answer": "Situation: Describe the assignment. Task: Explain the required outcome. Action: Describe how you divided the work and tracked progress. Result: Explain how this approach helped.",
+      "explanation": "Show organization and effective task management.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Time Management", "Organization"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+    },
+    {
+      "id": "beh-b-005",
+      "prompt": "Describe a time when you had to balance academic responsibilities with work or personal commitments.",
+      "answer": "Situation: Describe your competing commitments. Task: Explain what you needed to accomplish. Action: Discuss how you organized your schedule and established priorities. Result: Describe the outcome.",
+      "explanation": "Demonstrate reliability and effective management of competing responsibilities.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Time Management", "Organization"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+    },
+    {
+      "id": "beh-b-006",
+      "prompt": "Describe a project that did not achieve its intended outcome.",
+      "answer": "Situation: Describe the project and its goal. Task: Explain your responsibility. Action: Discuss your decisions and what contributed to the unsuccessful outcome. Result: Explain what you learned and changed afterward.",
+      "explanation": "Show accountability and the ability to learn from failure.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Failure", "Learning"],
+      "source_name": "University of Southern California",
+      "source_url": "https://careers.usc.edu/channels/prepare-for-an-interview/"
+    },
+    {
+      "id": "beh-b-007",
+      "prompt": "Describe a mistake you made that affected another person's work.",
+      "answer": "Situation: Explain the mistake and its impact. Task: Describe your responsibility. Action: Explain how you acknowledged and corrected the mistake. Result: Discuss how you prevented similar problems.",
+      "explanation": "Demonstrate accountability and willingness to correct mistakes.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Failure", "Accountability"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-b-008",
+      "prompt": "Describe a time when you underestimated the complexity of a technical task.",
+      "answer": "Situation: Describe the task and your assumptions. Task: Explain what needed to be completed. Action: Discuss how you responded after discovering the complexity. Result: Explain how the experience changed your planning.",
+      "explanation": "Show self-awareness and improvement in technical planning.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Failure", "Project Management"],
+      "source_name": "University of Southern California",
+      "source_url": "https://careers.usc.edu/channels/prepare-for-an-interview/"
+    },
+    {
+      "id": "beh-b-009",
+      "prompt": "Describe a time when insufficient testing caused a problem in your project.",
+      "answer": "Situation: Describe the problem that testing failed to detect. Task: Explain your responsibility. Action: Discuss how you corrected the issue and improved testing. Result: Explain how your testing practices changed.",
+      "explanation": "Demonstrate awareness of software quality and continuous improvement.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Failure", "Testing", "Software Development"],
+      "source_name": "University of Southern California",
+      "source_url": "https://careers.usc.edu/channels/prepare-for-an-interview/"
+    },
+    {
+      "id": "beh-b-010",
+      "prompt": "Describe a time when you received a disappointing result despite putting significant effort into your work.",
+      "answer": "Situation: Describe the work and expected outcome. Task: Explain your goal. Action: Discuss how you evaluated the result and responded. Result: Explain what you learned and how you applied it afterward.",
+      "explanation": "Show resilience and the ability to respond constructively to disappointment.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Failure", "Resilience"],
+      "source_name": "Northeastern University",
+      "source_url": "https://careers.northeastern.edu/resources/interview-type-behavioral-and-situational/"
+    },
+    {
+      "id": "beh-b-011",
+      "prompt": "Describe a situation where completing a task quickly would have required compromising its quality.",
+      "answer": "Situation: Explain the conflict between speed and quality. Task: Describe your obligations. Action: Discuss how you evaluated the risks and communicated your decision. Result: Describe the outcome.",
+      "explanation": "Demonstrate professional judgment and commitment to quality.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Ethics", "Decision Making"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-b-012",
+      "prompt": "Describe a time when you discovered that information reported about a project's progress was inaccurate.",
+      "answer": "Situation: Describe the inaccurate information. Task: Explain your responsibility. Action: Discuss how you verified the facts and communicated the correction. Result: Explain the impact of providing accurate information.",
+      "explanation": "Show honesty, attention to detail and professional integrity.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Ethics", "Integrity"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-b-013",
+      "prompt": "Describe a time when you needed to protect confidential or sensitive information.",
+      "answer": "Situation: Describe the type of responsibility without revealing confidential details. Task: Explain the applicable expectations. Action: Describe the precautions you followed. Result: Explain how you maintained confidentiality.",
+      "explanation": "Demonstrate responsible handling of sensitive information.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Ethics", "Security", "Privacy"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-b-014",
+      "prompt": "Describe a time when you identified a potential problem that other people preferred to ignore.",
+      "answer": "Situation: Describe the concern and why it was overlooked. Task: Explain your responsibility. Action: Discuss how you presented the evidence and raised the concern professionally. Result: Explain how the issue was addressed.",
+      "explanation": "Show professional courage and responsible risk communication.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Ethics", "Risk Management", "Communication"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-b-015",
+      "prompt": "Describe a time when you made sure another person's contribution received proper recognition.",
+      "answer": "Situation: Describe the project and contribution. Task: Explain your involvement. Action: Discuss how you acknowledged the person's work. Result: Explain how this affected the team.",
+      "explanation": "Demonstrate fairness, integrity and respect for teammates.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Ethics", "Teamwork", "Integrity"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-b-016",
+      "prompt": "Describe a responsibility you completed without regular supervision.",
+      "answer": "Situation: Describe the independent assignment. Task: Explain the expected outcome. Action: Discuss how you organized your work and verified its quality. Result: Describe what you delivered.",
+      "explanation": "Show independence, reliability and ownership.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Accountability", "Independence"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+    },
+    {
+      "id": "beh-b-017",
+      "prompt": "Describe a time when you discovered that a feature you had completed was not meeting its requirements.",
+      "answer": "Situation: Explain the feature and requirement mismatch. Task: Describe your responsibility. Action: Discuss how you identified and corrected the problem. Result: Explain how you confirmed the requirements were met.",
+      "explanation": "Demonstrate ownership and commitment to delivering correct results.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Accountability", "Requirements", "Testing"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-b-018",
+      "prompt": "Describe a time when you took additional responsibility to ensure a project was completed successfully.",
+      "answer": "Situation: Describe the project and remaining work. Task: Explain your original responsibility. Action: Discuss the additional work you accepted and how you managed it. Result: Describe its contribution to the final outcome.",
+      "explanation": "Show initiative, reliability and commitment to shared objectives.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Accountability", "Initiative"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/"
+    },
+    {
+      "id": "beh-b-019",
+      "prompt": "Describe a time when feedback revealed a weakness you had not previously recognized.",
+      "answer": "Situation: Describe the feedback and context. Task: Explain the area that needed improvement. Action: Discuss the steps you took to address it. Result: Describe the changes you observed.",
+      "explanation": "Demonstrate self-awareness and openness to professional development.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Feedback", "Learning"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-b-020",
+      "prompt": "Describe a time when you asked someone to review your work before submitting it.",
+      "answer": "Situation: Describe the work being reviewed. Task: Explain why additional feedback was useful. Action: Discuss how you requested and applied the feedback. Result: Describe the improvement in your final work.",
+      "explanation": "Show willingness to seek feedback and improve work quality.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Feedback", "Quality Assurance"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-b-021",
+      "prompt": "Describe a time when you needed to provide constructive feedback to another person.",
+      "answer": "Situation: Describe the issue that required feedback. Task: Explain your relationship and responsibility. Action: Discuss how you communicated specific concerns respectfully. Result: Describe the person's response and any improvement.",
+      "explanation": "Demonstrate interpersonal skills and constructive communication.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Feedback", "Communication", "Leadership"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-b-022",
+      "prompt": "Describe a time when an important software feature stopped working shortly before a demonstration.",
+      "answer": "Situation: Describe the failure and approaching demonstration. Task: Explain your responsibility. Action: Discuss how you identified the issue, prioritized fixes and communicated with the team. Result: Describe the demonstration outcome.",
+      "explanation": "Show composure, technical problem-solving and effective prioritization under pressure.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Working Under Pressure", "Debugging"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-b-023",
+      "prompt": "Describe a time when you had to make an important decision with very little time available.",
+      "answer": "Situation: Explain the decision and time constraint. Task: Describe the required outcome. Action: Discuss how you evaluated available information and selected an approach. Result: Explain the consequences of your decision.",
+      "explanation": "Demonstrate judgment and critical thinking under time constraints.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Working Under Pressure", "Decision Making"],
+      "source_name": "Northeastern University",
+      "source_url": "https://careers.northeastern.edu/resources/interview-type-behavioral-and-situational/"
+    },
+    {
+      "id": "beh-b-024",
+      "prompt": "Describe a time when several unexpected problems occurred during the final stages of a project.",
+      "answer": "Situation: Describe the unexpected problems. Task: Explain what needed to be delivered. Action: Discuss how you assessed priorities and addressed each issue. Result: Describe the final outcome and lessons learned.",
+      "explanation": "Show resilience, organization and effective problem-solving under pressure.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Working Under Pressure", "Problem Solving", "Resilience"],
+      "source_name": "Northeastern University",
+      "source_url": "https://careers.northeastern.edu/resources/interview-type-behavioral-and-situational/"
+    },
+    {
+      "id": "beh-b-025",
+      "prompt": "Describe a stressful situation where remaining calm helped you complete an important responsibility.",
+      "answer": "Situation: Describe the source of stress. Task: Explain your responsibility. Action: Discuss how you maintained focus and managed the situation. Result: Describe what you accomplished and what you learned.",
+      "explanation": "Demonstrate emotional regulation, professionalism and reliability.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Working Under Pressure", "Professionalism"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    }
+  ]
+}

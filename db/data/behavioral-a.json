@@ -1,0 +1,335 @@
+
+{
+  "questions": [
+    {
+      "id": "beh-a-001",
+      "prompt": "Describe a project where you worked with teammates who had different technical skill levels.",
+      "answer": "Situation: Describe the project and the differences in experience. Task: Explain your responsibility. Action: Describe how you supported your teammates. Result: Explain how the collaboration affected the project.",
+      "explanation": "Demonstrate Teamwork, patience and the ability to collaborate with people of different experience levels.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Teamwork", "Collaboration"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-002",
+      "prompt": "Describe a time when a teammate was struggling to complete their assigned work.",
+      "answer": "Situation: Explain the teammate's difficulty. Task: Describe your responsibilities. Action: Explain how you offered support without neglecting your own work. Result: Describe the outcome.",
+      "explanation": "Show empathy, cooperation and accountability.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Teamwork", "Empathy"],
+      "source_name": "University of Cincinnati",
+      "source_url": "https://www.uc.edu/campus-life/career-co-op-support/interviews/biginterview/star-method-behavioral-interview.html"
+    },
+    {
+      "id": "beh-a-003",
+      "prompt": "Describe a time when your team disagreed about how to implement a software feature.",
+      "answer": "Situation: Explain the competing approaches. Task: Describe your role in the decision. Action: Explain how you evaluated the alternatives and communicated with the team. Result: Describe the final decision and its impact.",
+      "explanation": "Focus on constructive disagreement and evidence-based decisions.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Teamwork", "Conflict Resolution"],
+      "source_name": "University of Michigan",
+      "source_url": "https://careercenter.umich.edu/content/interviewing-resources"
+    },
+    {
+      "id": "beh-a-004",
+      "prompt": "Describe a project where your responsibilities depended on another team member finishing their work.",
+      "answer": "Situation: Describe the dependency. Task: Explain what you needed to deliver. Action: Describe how you coordinated progress and managed delays. Result: Explain how the dependency was resolved.",
+      "explanation": "Demonstrate coordination and effective project communication.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Teamwork", "Project Management"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-005",
+      "prompt": "Describe how you contributed to a team project when you were not the team leader.",
+      "answer": "Situation: Describe the project. Task: Identify your assigned role. Action: Explain your individual contributions and support for the team. Result: Describe what the team accomplished.",
+      "explanation": "Leadership and initiative can be demonstrated without a formal leadership position.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Teamwork", "Initiative"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-006",
+      "prompt": "Describe a time when you organized a group that was having difficulty making progress.",
+      "answer": "Situation: Explain why progress was limited. Task: Describe what needed to be accomplished. Action: Explain how you organized tasks and encouraged participation. Result: Describe how the team progressed.",
+      "explanation": "Highlight organization, initiative and leadership.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Leadership", "Organization"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-007",
+      "prompt": "Describe a time when you volunteered to handle a responsibility that nobody else had taken.",
+      "answer": "Situation: Describe the unassigned responsibility. Task: Explain why it mattered. Action: Describe how you took ownership. Result: Explain the impact of your initiative.",
+      "explanation": "Show willingness to take responsibility without waiting for instructions.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Leadership", "Initiative"],
+      "source_name": "University of Cincinnati",
+      "source_url": "https://www.uc.edu/campus-life/career-co-op-support/interviews/biginterview/star-method-behavioral-interview.html"
+    },
+    {
+      "id": "beh-a-008",
+      "prompt": "Describe a time when you had to delegate responsibilities during a project.",
+      "answer": "Situation: Describe the project and available team members. Task: Explain the work that needed to be divided. Action: Describe how you assigned responsibilities and monitored progress. Result: Explain whether the approach was effective.",
+      "explanation": "Demonstrate thoughtful delegation and coordination.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Leadership", "Project Management"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-009",
+      "prompt": "Describe a time when you encouraged a discouraged teammate to continue working toward a goal.",
+      "answer": "Situation: Explain why the teammate was discouraged. Task: Describe the shared goal. Action: Explain how you listened and provided encouragement. Result: Describe any improvement.",
+      "explanation": "Show supportive leadership and interpersonal awareness.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Leadership", "Empathy"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-010",
+      "prompt": "Describe a difficult decision you made while responsible for a group project.",
+      "answer": "Situation: Describe the decision and its consequences. Task: Explain your responsibility. Action: Discuss the alternatives and how you reached your decision. Result: Explain the outcome and what you learned.",
+      "explanation": "Demonstrate judgment, accountability and consideration of others.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Leadership", "Decision Making"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-011",
+      "prompt": "Describe a time when you explained a technical concept to someone without a technical background.",
+      "answer": "Situation: Identify the concept and audience. Task: Explain what they needed to understand. Action: Describe how you simplified the explanation. Result: Explain how you confirmed their understanding.",
+      "explanation": "Demonstrate the ability to communicate technical information clearly.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Communication", "Technical Communication"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-012",
+      "prompt": "Describe a time when unclear instructions caused confusion during a project.",
+      "answer": "Situation: Explain which instructions were unclear. Task: Describe what you needed to accomplish. Action: Explain how you asked questions and confirmed requirements. Result: Describe how the clarification helped.",
+      "explanation": "Show active listening and willingness to clarify expectations.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Communication", "Requirements"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-013",
+      "prompt": "Describe a time when you had to inform your team that your work would be delayed.",
+      "answer": "Situation: Explain the reason for the delay. Task: Describe your original commitment. Action: Explain how you communicated the problem and proposed a solution. Result: Describe how the team responded.",
+      "explanation": "Demonstrate transparency and responsible communication.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Communication", "Accountability"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-a-014",
+      "prompt": "Describe a time when you presented a project and received unexpected questions.",
+      "answer": "Situation: Describe the presentation. Task: Explain your role. Action: Describe how you responded to unfamiliar questions. Result: Explain the audience's response and what you learned.",
+      "explanation": "Show communication skills, preparation and composure.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Communication", "Presentation"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/interviewing-strategies/"
+    },
+    {
+      "id": "beh-a-015",
+      "prompt": "Describe a time when written documentation helped you prevent misunderstandings within a team.",
+      "answer": "Situation: Explain the communication problem. Task: Identify what needed to be documented. Action: Describe how you created or improved the documentation. Result: Explain how it helped the team.",
+      "explanation": "Demonstrate clear written communication and attention to shared knowledge.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Communication", "Documentation"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-016",
+      "prompt": "Describe a time when a teammate criticized your implementation during a code review.",
+      "answer": "Situation: Describe the implementation and feedback. Task: Explain your responsibility for the code. Action: Describe how you evaluated and responded to the criticism. Result: Explain how the code or your understanding improved.",
+      "explanation": "Show professionalism and openness to constructive feedback.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Conflict Resolution", "Code Review", "Feedback"],
+      "source_name": "University of Michigan",
+      "source_url": "https://careercenter.umich.edu/content/interviewing-resources"
+    },
+    {
+      "id": "beh-a-017",
+      "prompt": "Describe a time when you disagreed with someone who had more experience than you.",
+      "answer": "Situation: Explain the disagreement. Task: Describe what was at stake. Action: Explain how you expressed your concerns respectfully and considered their perspective. Result: Describe the resolution.",
+      "explanation": "Demonstrate respectful disagreement and professional judgment.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Conflict Resolution", "Professionalism"],
+      "source_name": "University of Michigan",
+      "source_url": "https://careercenter.umich.edu/content/interviewing-resources"
+    },
+    {
+      "id": "beh-a-018",
+      "prompt": "Describe a disagreement caused by an uneven distribution of work within a team.",
+      "answer": "Situation: Describe the workload imbalance. Task: Explain your responsibilities. Action: Describe how you discussed the issue and proposed a fair solution. Result: Explain whether the workload improved.",
+      "explanation": "Focus on fairness and constructive conflict management.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Conflict Resolution", "Teamwork"],
+      "source_name": "University of Michigan",
+      "source_url": "https://careercenter.umich.edu/content/interviewing-resources"
+    },
+    {
+      "id": "beh-a-019",
+      "prompt": "Describe a time when you helped resolve a misunderstanding between two teammates.",
+      "answer": "Situation: Explain the misunderstanding. Task: Describe your involvement. Action: Explain how you listened to both perspectives and encouraged clarification. Result: Describe how the disagreement was resolved.",
+      "explanation": "Show impartiality, listening skills and cooperation.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Conflict Resolution", "Communication"],
+      "source_name": "University of Cincinnati",
+      "source_url": "https://www.uc.edu/campus-life/career-co-op-support/interviews/biginterview/star-method-behavioral-interview.html"
+    },
+    {
+      "id": "beh-a-020",
+      "prompt": "Describe a time when you accepted a team decision even though it was not your preferred approach.",
+      "answer": "Situation: Explain the competing preferences. Task: Describe your role. Action: Explain how you presented your opinion and supported the final decision. Result: Describe what happened afterward.",
+      "explanation": "Demonstrate flexibility and commitment to shared goals.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Conflict Resolution", "Adaptability"],
+      "source_name": "University of Michigan",
+      "source_url": "https://careercenter.umich.edu/content/interviewing-resources"
+    },
+    {
+      "id": "beh-a-021",
+      "prompt": "Describe a project where you had to learn an unfamiliar programming language or framework.",
+      "answer": "Situation: Describe the unfamiliar technology. Task: Explain what you needed to build. Action: Discuss the resources and practice methods you used. Result: Describe what you successfully implemented.",
+      "explanation": "Demonstrate independent learning and adaptability.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Adaptability", "Learning"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-022",
+      "prompt": "Describe a time when project requirements changed after you had already started development.",
+      "answer": "Situation: Explain the original and updated requirements. Task: Describe your responsibility. Action: Explain how you adjusted your implementation and priorities. Result: Describe the final outcome.",
+      "explanation": "Show flexibility when responding to changing requirements.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Adaptability", "Requirements"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-023",
+      "prompt": "Describe a time when a tool or technology you planned to use became unavailable.",
+      "answer": "Situation: Explain why the original tool was unavailable. Task: Describe what still needed to be completed. Action: Explain how you evaluated and adopted an alternative. Result: Describe whether the alternative met your needs.",
+      "explanation": "Demonstrate resourcefulness and flexibility.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Adaptability", "Problem Solving"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-024",
+      "prompt": "Describe a time when you joined an existing project and had to understand unfamiliar code.",
+      "answer": "Situation: Describe the existing project. Task: Explain your assigned responsibility. Action: Describe how you reviewed the code, documentation and existing functionality. Result: Explain how you contributed.",
+      "explanation": "Highlight learning strategies and the ability to work with existing systems.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Adaptability", "Learning", "Software Development"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-025",
+      "prompt": "Describe a time when you had to complete a responsibility outside your usual area of expertise.",
+      "answer": "Situation: Describe the unfamiliar responsibility. Task: Explain what was expected. Action: Discuss how you obtained the necessary knowledge or assistance. Result: Describe your performance and lessons learned.",
+      "explanation": "Show willingness to develop new skills and accept unfamiliar responsibilities.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Adaptability", "Learning"],
+      "source_name": "University of Cincinnati",
+      "source_url": "https://www.uc.edu/campus-life/career-co-op-support/interviews/biginterview/star-method-behavioral-interview.html"
+    },
+    {
+      "id": "beh-a-026",
+      "prompt": "Describe a software bug that was difficult for you to identify.",
+      "answer": "Situation: Describe the unexpected behavior. Task: Explain what needed to be fixed. Action: Discuss how you reproduced, investigated and resolved the bug. Result: Describe how you verified the solution.",
+      "explanation": "Demonstrate systematic debugging and analytical thinking.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Problem Solving", "Debugging"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-027",
+      "prompt": "Describe a time when your first solution to a technical problem did not work.",
+      "answer": "Situation: Explain the problem and initial approach. Task: Describe the intended outcome. Action: Explain how you identified weaknesses and developed another solution. Result: Describe the improvement.",
+      "explanation": "Show persistence and the ability to learn from unsuccessful approaches.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Problem Solving", "Failure"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    },
+    {
+      "id": "beh-a-028",
+      "prompt": "Describe a time when you compared multiple solutions before choosing one for a project.",
+      "answer": "Situation: Explain the problem and available alternatives. Task: Identify the important requirements. Action: Discuss how you compared the advantages and disadvantages. Result: Explain why the selected solution was appropriate.",
+      "explanation": "Demonstrate critical thinking and awareness of technical trade-offs.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Problem Solving", "Decision Making"],
+      "source_name": "University of Florida",
+      "source_url": "https://careerhub.ufl.edu/resources/mock-interview-guide/"
+    },
+    {
+      "id": "beh-a-029",
+      "prompt": "Describe a time when you improved an inefficient process used by your team.",
+      "answer": "Situation: Explain the inefficient process. Task: Describe the improvement you wanted to achieve. Action: Explain what you changed and how you evaluated it. Result: Describe the measurable or observable benefits.",
+      "explanation": "Highlight initiative, efficiency and practical problem-solving.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Problem Solving", "Process Improvement"],
+      "source_name": "University of Cincinnati",
+      "source_url": "https://www.uc.edu/campus-life/career-co-op-support/interviews/biginterview/star-method-behavioral-interview.html"
+    },
+    {
+      "id": "beh-a-030",
+      "prompt": "Describe a time when you solved a problem despite having limited information or resources.",
+      "answer": "Situation: Describe the problem and limitations. Task: Explain the required outcome. Action: Discuss how you gathered information, evaluated assumptions and selected an approach. Result: Describe the outcome and remaining limitations.",
+      "explanation": "Demonstrate resourcefulness, critical thinking and decision-making under uncertainty.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Behavioral", "Problem Solving", "Critical Thinking"],
+      "source_name": "MIT",
+      "source_url": "https://capd.mit.edu/resources/interview-primer/"
+    }
+  ]
+}

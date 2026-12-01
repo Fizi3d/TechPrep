@@ -1,0 +1,280 @@
+
+{
+  "questions": [
+    {
+      "id": "tech-b-001",
+      "prompt": "Which searching algorithm would you use to locate a value in a large sorted array without checking every element?",
+      "answer": "Binary search.",
+      "explanation": "Binary search reduces the remaining search space by half during each iteration.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Algorithms", "Binary Search", "Arrays"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/library/bisect.html"
+    },
+    {
+      "id": "tech-b-002",
+      "prompt": "What is the time complexity of binary search on a sorted array?",
+      "answer": "O(log n).",
+      "explanation": "The number of remaining elements decreases geometrically as the search progresses.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Algorithms", "Binary Search", "Time Complexity"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/library/bisect.html"
+    },
+    {
+      "id": "tech-b-003",
+      "prompt": "A program needs to determine how many times each word appears in a document. Which Python collection can simplify this task?",
+      "answer": "collections.Counter.",
+      "explanation": "Counter associates individual elements with their occurrence counts.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Algorithms", "Hash Maps"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/library/collections.html"
+    },
+    {
+      "id": "tech-b-004",
+      "prompt": "How could you maintain the five most recently viewed products using a Python collection with a fixed capacity?",
+      "answer": "Use a deque with maxlen set to 5.",
+      "explanation": "A bounded deque automatically discards elements from the opposite end when its capacity is exceeded.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Algorithms", "Data Structures"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/library/collections.html"
+    },
+    {
+      "id": "tech-b-005",
+      "prompt": "Why can inserting a value into the middle of a sorted array still take linear time even when binary search finds its position?",
+      "answer": "Existing elements may need to be shifted to make space for the new value.",
+      "explanation": "Finding the insertion position takes logarithmic time, but moving elements can take linear time.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Algorithms", "Arrays", "Time Complexity"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/library/bisect.html"
+    },
+    {
+      "id": "tech-b-006",
+      "prompt": "What is the difference between a program stored on disk and a process?",
+      "answer": "A process is an executing instance of a program.",
+      "explanation": "A process has execution state and resources managed by the operating system.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Operating Systems", "Processes"],
+      "source_name": "Operating Systems: Three Easy Pieces",
+      "source_url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "tech-b-007",
+      "prompt": "What resources are normally shared by threads belonging to the same process?",
+      "answer": "They share the process address space and resources such as open files, while maintaining separate stacks and execution state.",
+      "explanation": "Threads allow multiple execution paths within one process.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Operating Systems", "Threads", "Concurrency"],
+      "source_name": "Operating Systems: Three Easy Pieces",
+      "source_url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "tech-b-008",
+      "prompt": "Two threads increment the same shared counter, but the final count is sometimes incorrect. What could cause this problem?",
+      "answer": "A race condition.",
+      "explanation": "Concurrent updates can interfere when access to shared data is not synchronized.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Operating Systems", "Threads", "Concurrency"],
+      "source_name": "Operating Systems: Three Easy Pieces",
+      "source_url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "tech-b-009",
+      "prompt": "Thread A holds a lock needed by thread B, while thread B holds a lock needed by thread A. Neither can continue. What is this situation called?",
+      "answer": "Deadlock.",
+      "explanation": "Each thread waits for a resource that the other thread will not release while waiting.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Operating Systems", "Concurrency", "Deadlocks"],
+      "source_name": "Operating Systems: Three Easy Pieces",
+      "source_url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "tech-b-010",
+      "prompt": "What is the purpose of virtual memory in an operating system?",
+      "answer": "It provides processes with virtual address spaces that are mapped to physical memory.",
+      "explanation": "Virtual memory supports memory isolation, protection and flexible allocation.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Operating Systems", "Memory Management"],
+      "source_name": "Operating Systems: Three Easy Pieces",
+      "source_url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "tech-b-011",
+      "prompt": "A user enters a website domain instead of its numerical IP address. Which system helps locate the corresponding IP address?",
+      "answer": "Domain Name System (DNS).",
+      "explanation": "DNS resolves domain names into records that can include IP addresses.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Networking", "DNS", "Web Platform"],
+      "source_name": "Cloudflare Learning Center",
+      "source_url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+    },
+    {
+      "id": "tech-b-012",
+      "prompt": "Why can caching DNS responses improve website loading performance?",
+      "answer": "It can avoid repeating DNS lookups for records that are still valid.",
+      "explanation": "Previously resolved records can be reused until their cache lifetime expires.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Networking", "DNS", "Caching"],
+      "source_name": "Cloudflare Learning Center",
+      "source_url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+    },
+    {
+      "id": "tech-b-013",
+      "prompt": "Why might a browser store a website image instead of downloading it again every time the page is opened?",
+      "answer": "To reduce network requests and improve loading performance.",
+      "explanation": "HTTP caching allows stored responses to be reused according to their cache rules.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Networking", "HTTP & APIs", "Caching"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    },
+    {
+      "id": "tech-b-014",
+      "prompt": "What does the max-age directive in an HTTP Cache-Control header specify?",
+      "answer": "The amount of time in seconds that a response can remain fresh.",
+      "explanation": "After that period, the cached response is considered stale.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Networking", "HTTP & APIs", "Caching"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    },
+    {
+      "id": "tech-b-015",
+      "prompt": "A Node.js server becomes unresponsive while executing a long synchronous calculation. What is the likely reason?",
+      "answer": "The calculation is blocking the event loop.",
+      "explanation": "Other callbacks and incoming requests may have to wait until the calculation finishes.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Node.js", "Backend Development", "Event Loop"],
+      "source_name": "Node.js Documentation",
+      "source_url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+    },
+    {
+      "id": "tech-b-016",
+      "prompt": "Why should a Node.js server avoid synchronous file operations when handling many simultaneous requests?",
+      "answer": "Synchronous operations can block the event loop and delay other requests.",
+      "explanation": "Asynchronous file operations allow the server to continue processing other work.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Node.js", "Backend Development", "Asynchronous Programming"],
+      "source_name": "Node.js Documentation",
+      "source_url": "https://nodejs.org/learn/asynchronous-work/dont-block-the-event-loop"
+    },
+    {
+      "id": "tech-b-017",
+      "prompt": "Why is directly inserting user input into a SQL query string a security risk?",
+      "answer": "It can allow SQL injection.",
+      "explanation": "Untrusted input may alter the intended structure and behavior of the SQL statement.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Security", "Databases & SQL", "SQL Injection"],
+      "source_name": "OWASP",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "id": "tech-b-018",
+      "prompt": "What technique should a backend developer use to safely include a user-provided email address in a SQL query?",
+      "answer": "Use a parameterized query.",
+      "explanation": "Parameters separate user-provided values from the SQL statement itself.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Security", "Databases & SQL", "Backend Development"],
+      "source_name": "OWASP",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    },
+    {
+      "id": "tech-b-019",
+      "prompt": "How should an application store user passwords in its database?",
+      "answer": "Use a secure password hashing algorithm with a unique salt, such as Argon2id.",
+      "explanation": "Password hashing reduces the risk of exposing original passwords if the database is compromised.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Security", "Authentication", "Password Hashing"],
+      "source_name": "OWASP",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+      "id": "tech-b-020",
+      "prompt": "Why should two users with identical passwords normally have different stored password hashes?",
+      "answer": "Each password should be hashed using a different random salt.",
+      "explanation": "Unique salts prevent identical passwords from producing identical stored hashes under the same algorithm and settings.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Security", "Authentication", "Password Hashing"],
+      "source_name": "OWASP",
+      "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+      "id": "tech-b-021",
+      "prompt": "A database frequently searches a large users table by email. What database feature could improve these searches?",
+      "answer": "An index on the email column.",
+      "explanation": "An appropriate index can help the database locate matching records without scanning the entire table.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "Indexes", "Performance"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-intro.html"
+    },
+    {
+      "id": "tech-b-022",
+      "prompt": "Why might creating an index on every database column reduce application performance?",
+      "answer": "Indexes consume storage and require maintenance when data changes.",
+      "explanation": "The benefits of faster reads must be balanced against additional write and storage costs.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "Indexes", "Performance"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/indexes-intro.html"
+    },
+    {
+      "id": "tech-b-023",
+      "prompt": "A bank transfer requires subtracting money from one account and adding it to another. How can the database ensure both updates succeed together?",
+      "answer": "Execute both updates inside a database transaction.",
+      "explanation": "A transaction allows the changes to be committed together or rolled back if an operation fails.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "Transactions", "System Design"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+    },
+    {
+      "id": "tech-b-024",
+      "prompt": "An application repeatedly retrieves the same product information from its database. How could a cache-aside strategy reduce database requests?",
+      "answer": "Check the cache first, retrieve the information from the database when it is missing, and then store it in the cache.",
+      "explanation": "Frequently requested information can be served from the cache instead of repeatedly accessing the database.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["System Design", "Caching", "Performance"],
+      "source_name": "Microsoft Azure Architecture Center",
+      "source_url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    },
+    {
+      "id": "tech-b-025",
+      "prompt": "A product price is updated in the database, but customers continue seeing the previous price from the cache. How could this problem be reduced?",
+      "answer": "Invalidate the cached product information after updating the database and configure an appropriate cache expiration time.",
+      "explanation": "Cache invalidation and expiration help reduce the amount of time outdated information remains available.",
+      "difficulty": "hard",
+      "type": "SHORT_ANSWER",
+      "tags": ["System Design", "Caching", "Data Consistency"],
+      "source_name": "Microsoft Azure Architecture Center",
+      "source_url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
+    }
+  ]
+}
