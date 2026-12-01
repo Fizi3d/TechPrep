@@ -1,0 +1,172 @@
+/* Prep plan page (T26) */
+.plan-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.plan-job-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.plan-job-picker select {
+  height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  font: inherit;
+  font-weight: 400;
+  max-width: 100%;
+}
+
+.plan-job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 2 1 260px;
+  align-self: center;
+}
+
+.tag-chip-static {
+  cursor: default;
+}
+
+.tag-chip-static:hover {
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.plan-section {
+  margin-top: 1.5rem;
+}
+
+.plan-section h2 {
+  margin-bottom: 0.75rem;
+}
+
+.plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.plan-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.plan-item-head .question-meta {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.plan-item-number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: #e8eefd;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.plan-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.plan-status-solved {
+  color: #1e7a3c;
+}
+
+.plan-status-in_progress {
+  color: #8a5a00;
+}
+
+.plan-item-match {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+.code-block {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0;
+  background: #f3f5f9;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.code-block code {
+  display: block;
+  min-width: max-content;
+  padding: 0 0.75rem;
+}
+
+.code-line {
+  display: block;
+}
+
+.code-line-number {
+  display: inline-block;
+  width: 2em;
+  margin-right: 0.75rem;
+  color: var(--muted);
+  text-align: right;
+  user-select: none;
+}
+
+.code-line-highlight {
+  background: #fde7e7;
+}
+
+.option-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.option-list li {
+  margin-bottom: 0.25rem;
+}
+
+.answer-toggle {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+}
+
+.answer-toggle summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.answer p {
+  margin: 0.5rem 0;
+}
+
+.answer-text {
+  white-space: pre-wrap;
+}
+
+.answer-explanation {
+  color: var(--muted);
+}
