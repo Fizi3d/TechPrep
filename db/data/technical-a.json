@@ -1,0 +1,335 @@
+
+{
+  "questions": [
+    {
+      "id": "tech-a-001",
+      "prompt": "You need a JavaScript variable that can be reassigned but only accessed inside its block. Which keyword should you use?",
+      "answer": "let",
+      "explanation": "let allows reassignment and uses block scope.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["JavaScript", "Variables"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "id": "tech-a-002",
+      "prompt": "What is the result of comparing 5 and '5' using the JavaScript strict equality operator?",
+      "answer": "false",
+      "explanation": "Strict equality does not convert the operands to matching types.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["JavaScript", "Operators"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "id": "tech-a-003",
+      "prompt": "How can you create a new JavaScript array containing only the positive numbers from an existing array?",
+      "answer": "numbers.filter(number => number > 0)",
+      "explanation": "The filter method selects elements that satisfy a condition.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["JavaScript", "Arrays"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "id": "tech-a-004",
+      "prompt": "A JavaScript application needs to handle an error without immediately stopping execution. What statement can it use?",
+      "answer": "try...catch",
+      "explanation": "The catch block handles exceptions thrown inside the try block.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["JavaScript", "Error Handling"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "id": "tech-a-005",
+      "prompt": "Why might a developer use a Promise when requesting information from a server?",
+      "answer": "To represent an asynchronous operation that may succeed or fail later.",
+      "explanation": "The application can handle the eventual result without blocking while waiting.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["JavaScript", "Asynchronous Programming"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "id": "tech-a-006",
+      "prompt": "A Python program receives a list of email addresses containing duplicates. Which data structure can remove duplicate values?",
+      "answer": "A set.",
+      "explanation": "A set stores distinct elements.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Data Structures", "Sets"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "tech-a-007",
+      "prompt": "Which Python data structure would you use to associate student IDs with student names?",
+      "answer": "A dictionary.",
+      "explanation": "Each student ID can act as a key associated with a name.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Data Structures", "Hash Maps"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "tech-a-008",
+      "prompt": "How can a Python list be used to implement a stack?",
+      "answer": "Use append() to push and pop() to remove the last element.",
+      "explanation": "A stack follows the last-in, first-out principle.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Data Structures", "Stacks"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "tech-a-009",
+      "prompt": "What Python collection is suitable for efficiently adding items to the back of a queue and removing them from the front?",
+      "answer": "collections.deque",
+      "explanation": "A deque supports efficient operations at both ends.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Data Structures", "Queues"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "tech-a-010",
+      "prompt": "Why would you use a tuple instead of a list to represent a fixed pair of coordinates in Python?",
+      "answer": "A tuple cannot have its elements reassigned after creation.",
+      "explanation": "A tuple is useful when the sequence itself should remain unchanged.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Python", "Data Structures"],
+      "source_name": "Python Documentation",
+      "source_url": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "id": "tech-a-011",
+      "prompt": "Write a SQL query that returns all employees whose salary is greater than 50000.",
+      "answer": "SELECT * FROM employees WHERE salary > 50000;",
+      "explanation": "WHERE restricts the rows returned by the query.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "SQL"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    },
+    {
+      "id": "tech-a-012",
+      "prompt": "How would you retrieve the number of records in a products table?",
+      "answer": "SELECT COUNT(*) FROM products;",
+      "explanation": "COUNT(*) counts the rows in the result.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "SQL"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    },
+    {
+      "id": "tech-a-013",
+      "prompt": "You have customers and orders tables. Which join should you use to return only customers with matching orders?",
+      "answer": "INNER JOIN",
+      "explanation": "An inner join excludes rows without a matching row in the other table.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "Joins"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    },
+    {
+      "id": "tech-a-014",
+      "prompt": "Write a SQL query that calculates the average salary for each department in an employees table.",
+      "answer": "SELECT department, AVG(salary) FROM employees GROUP BY department;",
+      "explanation": "Grouping allows the average to be calculated separately for each department.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "Aggregation"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    },
+    {
+      "id": "tech-a-015",
+      "prompt": "What SQL statement would change the status of an order with ID 7 to shipped?",
+      "answer": "UPDATE orders SET status = 'shipped' WHERE id = 7;",
+      "explanation": "The WHERE condition limits the update to the intended record.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["Databases & SQL", "SQL"],
+      "source_name": "PostgreSQL Documentation",
+      "source_url": "https://www.postgresql.org/docs/current/tutorial-sql.html"
+    },
+    {
+      "id": "tech-a-016",
+      "prompt": "A React application displays the same product card in several places. How can you avoid rewriting its markup?",
+      "answer": "Create a reusable ProductCard component.",
+      "explanation": "Components allow related interface logic and markup to be reused.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["React", "Components"],
+      "source_name": "React Documentation",
+      "source_url": "https://react.dev/learn"
+    },
+    {
+      "id": "tech-a-017",
+      "prompt": "How should a parent React component pass a product name to a child component?",
+      "answer": "Pass the product name as a prop.",
+      "explanation": "Props provide inputs to child components.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["React", "Props"],
+      "source_name": "React Documentation",
+      "source_url": "https://react.dev/learn"
+    },
+    {
+      "id": "tech-a-018",
+      "prompt": "A React counter must update its displayed value when a button is clicked. Which hook can manage that value?",
+      "answer": "useState",
+      "explanation": "Updating state requests another render with the new value.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["React", "State"],
+      "source_name": "React Documentation",
+      "source_url": "https://react.dev/learn"
+    },
+    {
+      "id": "tech-a-019",
+      "prompt": "Why should a list of React components use stable keys based on item IDs?",
+      "answer": "Keys help React identify items when the list changes.",
+      "explanation": "Stable identifiers allow items to retain their identity during reordering.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["React", "Lists"],
+      "source_name": "React Documentation",
+      "source_url": "https://react.dev/learn"
+    },
+    {
+      "id": "tech-a-020",
+      "prompt": "Two sibling React components need to display and modify the same counter. Where should the shared state be stored?",
+      "answer": "In their closest common parent component.",
+      "explanation": "The parent can pass the value and update functions to both children.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["React", "State"],
+      "source_name": "React Documentation",
+      "source_url": "https://react.dev/learn"
+    },
+    {
+      "id": "tech-a-021",
+      "prompt": "How would you declare a TypeScript array that should only contain numbers?",
+      "answer": "number[]",
+      "explanation": "The element type restricts the values accepted by the array.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["TypeScript", "Arrays"],
+      "source_name": "TypeScript Handbook",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "id": "tech-a-022",
+      "prompt": "A TypeScript function accepts an ID that may be either a number or a string. What parameter type should it use?",
+      "answer": "number | string",
+      "explanation": "A union describes a value that may belong to either type.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["TypeScript", "Union Types"],
+      "source_name": "TypeScript Handbook",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "id": "tech-a-023",
+      "prompt": "How can you define an optional phone property of type string in a TypeScript object type?",
+      "answer": "phone?: string",
+      "explanation": "The question mark permits the property to be omitted.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["TypeScript", "Object Types"],
+      "source_name": "TypeScript Handbook",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "id": "tech-a-024",
+      "prompt": "How can a TypeScript status variable be restricted to pending, approved, or rejected?",
+      "answer": "type Status = 'pending' | 'approved' | 'rejected';",
+      "explanation": "A union of string literals restricts the accepted values.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["TypeScript", "Literal Types"],
+      "source_name": "TypeScript Handbook",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "id": "tech-a-025",
+      "prompt": "What is a disadvantage of declaring every TypeScript variable with the any type?",
+      "answer": "It removes many of the benefits of static type checking.",
+      "explanation": "Invalid operations may go unnoticed until runtime.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["TypeScript", "Type Safety"],
+      "source_name": "TypeScript Handbook",
+      "source_url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+    },
+    {
+      "id": "tech-a-026",
+      "prompt": "Which HTTP method is appropriate when a client only wants to retrieve its list of saved jobs?",
+      "answer": "GET",
+      "explanation": "GET requests are intended to retrieve resource representations.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["HTTP & APIs", "REST"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+      "id": "tech-a-027",
+      "prompt": "Which HTTP method is commonly used to submit a request to create a new account?",
+      "answer": "POST",
+      "explanation": "POST submits information for the server to process.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["HTTP & APIs", "REST"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+      "id": "tech-a-028",
+      "prompt": "What HTTP status code should an API return when a requested question does not exist?",
+      "answer": "404 Not Found",
+      "explanation": "The requested resource could not be located.",
+      "difficulty": "easy",
+      "type": "SHORT_ANSWER",
+      "tags": ["HTTP & APIs", "Status Codes"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+      "id": "tech-a-029",
+      "prompt": "An authenticated regular user tries to access an endpoint reserved for administrators. Which HTTP status code is appropriate?",
+      "answer": "403 Forbidden",
+      "explanation": "The server understands the request but refuses to authorize it.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["HTTP & APIs", "Security", "Authorization"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    },
+    {
+      "id": "tech-a-030",
+      "prompt": "Why is HTTP described as a stateless protocol?",
+      "answer": "HTTP does not inherently maintain application session state between requests.",
+      "explanation": "Applications can use cookies or tokens to associate requests with a session.",
+      "difficulty": "medium",
+      "type": "SHORT_ANSWER",
+      "tags": ["HTTP & APIs", "Networking"],
+      "source_name": "MDN",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+    }
+  ]
+}

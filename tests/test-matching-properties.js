@@ -143,18 +143,24 @@ test(`input order never changes the plan (${CASES} generated banks)`, () => {
 function loadRealBank() {
     let nextId = 1;
     const bank = [];
+
     for (const file of readdirSync(new URL("../db/data/", import.meta.url)).sort()) {
         if (!file.endsWith(".json")) continue;
-        const data = JSON.parse(readFileSync(new URL(`../db/data/${file}`, import.meta.url), "utf8"));
+
+        const data = JSON.parse(
+            readFileSync(new URL(`../db/data/${file}`, import.meta.url), "utf8")
+        );
+
         for (const q of data.questions) {
             bank.push({
                 id: nextId++,
                 question_type: q.type,
-                difficulty: q.difficultyLabel,
-                tags: [q.technologyName, ...q.tags]
+                difficulty: q.difficulty,
+                tags: q.tags
             });
         }
     }
+
     return bank;
 }
 
