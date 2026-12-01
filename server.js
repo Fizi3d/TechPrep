@@ -10,6 +10,7 @@ import jobsRouter from "./routes/jobs.js";
 import plansRouter from "./routes/plans.js";
 import attemptsRouter from "./routes/attempts.js";
 import userAnswersRouter from "./routes/userAnswers.js";
+import dashboardRouter from "./routes/dashboard.js";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -39,6 +40,7 @@ app.use("/api/jobs", jobsRouter);
 app.use("/api/jobs", plansRouter);
 app.use("/api", attemptsRouter);
 app.use("/api/questions", userAnswersRouter);
+app.use("/api/dashboard", dashboardRouter);
 
 app.get("/api/health", (req, res) => {
     res.json({
