@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { get, post, put, del } from '../api/client.js'
 import PageHeader from '../components/PageHeader.jsx'
+import { NEW_PLAN_SIZE } from '../constants/plans.js'
 
 const emptyJob = {
   title: '',
@@ -31,6 +33,8 @@ function JobsPage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  // Job whose prep plan was just built, so the message can link to it
+  const [planJobId, setPlanJobId] = useState(null)
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
 
@@ -123,6 +127,32 @@ function JobsPage() {
     }
   }
 
+  // A posting with tags always has a prep plan: create one (about 10 questions) if it is
+  // missing, and regenerate it when the tags change. Returns text for the success message.
+  async function syncPrepPlan(id, tagsChanged) {
+    setPlanJobId(null)
+    if (selectedTags.length === 0) {
+      return ' Add tags to get a prep plan.'
+    }
+    try {
+      let hasPlan = true
+      try {
+        await get(`/api/jobs/${id}/plan`)
+      } catch (err) {
+        if (err.status !== 404) throw err
+        hasPlan = false
+      }
+      if (hasPlan && !tagsChanged) {
+        return ''
+      }
+      const result = await post(`/api/jobs/${id}/plan`, hasPlan ? {} : { size: NEW_PLAN_SIZE })
+      setPlanJobId(id)
+      return ` Prep plan ${hasPlan ? 'updated' : 'ready'} with ${result.plan.items.length} questions.`
+    } catch (err) {
+      return ` The prep plan could not be built: ${err.message}`
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
 
@@ -152,6 +182,9 @@ function JobsPage() {
 
       const tagData = await get(`/api/jobs/${id}/tags`)
       const currentTags = tagData.tags.map((tag) => tag.id)
+      const tagsChanged =
+        selectedTags.length !== currentTags.length ||
+        selectedTags.some((tagId) => !currentTags.includes(tagId))
 
       // Add newly selected tags.
       for (const tagId of selectedTags) {
@@ -169,10 +202,13 @@ function JobsPage() {
         }
       }
 
+      // Build (or refresh) the prep plan now that the posting and its tags are saved
+      const planMessage = await syncPrepPlan(id, tagsChanged)
+
       resetForm()
       setSearch('')
       setStatusFilter('all')
-      setMessage('Job posting saved successfully.')
+      setMessage(`Job posting saved successfully.${planMessage}`)
 
       await loadJobs()
 
@@ -418,7 +454,15 @@ function JobsPage() {
       )}
 
       {message && (
-        <p className="badge">{message}</p>
+        <p className="badge">
+          {message}
+          {planJobId !== null && (
+            <>
+              {' '}
+              <Link to={`/plan?job=${planJobId}`}>View prep plan</Link>
+            </>
+          )}
+        </p>
       )}
 
       <div className="job-summary">
@@ -548,6 +592,10 @@ function JobsPage() {
                 >
                   Edit
                 </button>
+
+                <Link className="button" to={`/plan?job=${job.id}`}>
+                  Prep plan
+                </Link>
 
                 <button
                   className="button job-delete-button"
