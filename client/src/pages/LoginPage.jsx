@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { get, post } from '../api/client.js'
 import PageHeader from '../components/PageHeader.jsx'
+import { useAuth } from '../auth/useAuth.js'
 
 function LoginPage() {
   const [register, setRegister] = useState(false)
@@ -9,6 +10,7 @@ function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [user, setUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
+  const auth = useAuth()
 
   useEffect(() => {
     async function checkLogin() {
@@ -53,10 +55,13 @@ function LoginPage() {
       if (register) {
         const result = await post(url, { username, email, password })
         setUser(result.user)
+        // Load the full user (with role) for the header
+        await auth.refresh()
         setMessage('Account created successfully!')
       } else {
         const result = await post(url, { email, password })
         setUser(result.user)
+        await auth.refresh()
         setMessage('Logged in successfully!')
       }
       form.reset()
@@ -78,7 +83,7 @@ function LoginPage() {
     setLoading(true)
 
     try {
-      await post('/api/logout')
+      await auth.logout()
       setUser(null)
       setRegister(false)
       setMessage('Logged out successfully!')
