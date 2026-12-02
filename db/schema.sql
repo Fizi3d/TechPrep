@@ -127,3 +127,15 @@ ALTER TABLE attempts
 ADD COLUMN IF NOT EXISTS ai_feedback TEXT,
 ADD COLUMN IF NOT EXISTS ai_score INT CHECK (ai_score BETWEEN 0 AND 10),
 ADD COLUMN IF NOT EXISTS ai_feedback_at TIMESTAMP;
+ALTER TABLE attempts
+ADD COLUMN IF NOT EXISTS answer_text TEXT;
+
+ALTER TABLE attempts
+ADD COLUMN IF NOT EXISTS assessment TEXT
+CHECK (
+    assessment IN (
+        'correct',
+        'partial',
+        'incorrect'
+    )
+);

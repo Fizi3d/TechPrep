@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import "dotenv/config";
 
 const NAVIGATOR_API_KEY = process.env.NAVIGATOR_TOOLKIT_API_KEY;
 const NAVIGATOR_API_BASE_URL =
