@@ -134,6 +134,8 @@ function PlanQuestion({ item, onAttemptSaved }) {
   const [saving, setSaving] = useState(false)
   const [showHistory, setShowHistory] = useState(false)
   const [error, setError] = useState('')
+  const [feedback, setFeedback] = useState(null)
+  const [feedbackLoading, setFeedbackLoading] = useState(false)
 
   useEffect(() => {
     let ignore = false
@@ -195,6 +197,38 @@ function PlanQuestion({ item, onAttemptSaved }) {
       setError(err.message)
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function handleFeedback() {
+    if (!currentAttempt || feedbackLoading) return
+
+    setFeedbackLoading(true)
+    setError('')
+    setFeedback(null)
+
+    try {
+      const data = await post(
+        `/api/attempts/${currentAttempt.id}/feedback`
+      )
+
+      setCurrentAttempt(data.attempt)
+      setFeedback({
+        text: data.attempt.aiFeedback,
+        score: data.attempt.aiScore,
+      })
+
+      setAttempts((previous) =>
+        previous.map((attempt) =>
+          attempt.id === data.attempt.id
+            ? data.attempt
+            : attempt
+        )
+      )
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setFeedbackLoading(false)
     }
   }
 
@@ -320,6 +354,30 @@ function PlanQuestion({ item, onAttemptSaved }) {
 
       {currentAttempt && (
         <div className="practice-result">
+          <div className="practice-ai-feedback">
+            <button
+              type="button"
+              className="button"
+              onClick={handleFeedback}
+              disabled={feedbackLoading}
+            >
+              {feedbackLoading ? 'Generating feedback...' : 'Get AI feedback'}
+            </button>
+
+            {feedback && (
+              <div className="practice-feedback-result">
+                <h3>AI feedback</h3>
+
+                {feedback.score !== null && (
+                  <p>
+                    <strong>Score:</strong> {feedback.score}/10
+                  </p>
+                )}
+
+                <p>{feedback.text}</p>
+              </div>
+            )}
+          </div>
           <h3>Expected answer</h3>
 
           <AnswerBody question={question} />

@@ -275,7 +275,8 @@ attemptsRouter.delete("/attempts/:attemptId", requireAuth, async (req, res) => {
 // Looks up an attempt the user owns, plus the question it's answering
 async function findOwnedAttemptWithQuestion(attemptId, userId) {
     const result = await pool.query(
-        `SELECT a.id, a.status, a.notes,
+        `SELECT a.id, a.status, a.notes, 
+            a.answer_text AS student_answer, -- Alias the student's answer
             a.star_situation, a.star_task, a.star_action, a.star_result,
             i.category,
             q.question_text, q.answer_text, q.explanation
@@ -302,34 +303,23 @@ attemptsRouter.post("/attempts/:attemptId/feedback", requireAuth, async (req, re
             return res.status(404).json({ error: "Attempt not found" });
         }
 
-        const hasAnswer = attempt.category === "behavioral"
-            ? [attempt.star_situation, attempt.star_task, attempt.star_action, attempt.star_result].some(Boolean)
-            : Boolean(attempt.notes?.trim());
-
-        if (!hasAnswer) {
+        // 1. Only check the student_answer column
+        if (!attempt.student_answer || !attempt.student_answer.trim()) {
             return res.status(400).json({
-                error: attempt.category === "behavioral"
-                    ? "Fill in at least one STAR field before requesting feedback"
-                    : "Add notes before requesting feedback"
+                error: "Please write and submit an answer before requesting feedback."
             });
         }
 
+        // 2. Pass only userAnswer to the AI service
         const { feedback, score } = await getAttemptFeedback({
             questionText: attempt.question_text,
-            answerText: attempt.answer_text,
+            answerText: attempt.answer_text, // The expected/reference answer from q.answer_text
             explanation: attempt.explanation,
             category: attempt.category,
-            notes: attempt.notes,
-            star: attempt.category === "behavioral"
-                ? {
-                    situation: attempt.star_situation,
-                    task: attempt.star_task,
-                    action: attempt.star_action,
-                    result: attempt.star_result
-                }
-                : null
+            userAnswer: attempt.student_answer // The student's written answer
         });
 
+        // 3. Save the feedback
         const result = await pool.query(
             `UPDATE attempts
             SET ai_feedback = $1, ai_score = $2, ai_feedback_at = CURRENT_TIMESTAMP

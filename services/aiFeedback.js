@@ -1,3 +1,4 @@
+// services/aiFeedback.js
 import OpenAI from "openai";
 import "dotenv/config";
 
@@ -6,20 +7,24 @@ const NAVIGATOR_API_BASE_URL =
   process.env.NAVIGATOR_API_BASE_URL ?? "https://api.navigator.ai.ufl.edu/v1";
 const NAVIGATOR_MODEL = process.env.NAVIGATOR_MODEL;
 
-const client = new OpenAI({
-  apiKey: NAVIGATOR_API_KEY,
-  baseURL: NAVIGATOR_API_BASE_URL,
-});
+let client;
 
-function buildPrompt({ questionText, answerText, explanation, category, notes, star }) {
-  const userAnswer =
-    category === "behavioral" && star
-      ? `Situation: ${star.situation ?? ""}
-Task: ${star.task ?? ""}
-Action: ${star.action ?? ""}
-Result: ${star.result ?? ""}`
-      : notes ?? "";
+function getClient() {
+  if (!NAVIGATOR_API_KEY || !NAVIGATOR_MODEL) {
+    throw new Error(
+      "AI feedback is not configured. Set NAVIGATOR_TOOLKIT_API_KEY and NAVIGATOR_MODEL in .env"
+    );
+  }
+  if (!client) {
+    client = new OpenAI({
+      apiKey: NAVIGATOR_API_KEY,
+      baseURL: NAVIGATOR_API_BASE_URL,
+    });
+  }
+  return client;
+}
 
+function buildPrompt({ questionText, answerText, explanation, category, userAnswer }) {
   return `You are a technical interview coach reviewing a candidate's practice attempt.
 
 Question (${category}): ${questionText}
@@ -37,11 +42,7 @@ Respond ONLY as valid JSON in this exact shape:
 }
 
 export async function getAttemptFeedback(attemptContext) {
-  if (!NAVIGATOR_API_KEY || !NAVIGATOR_MODEL) {
-    throw new Error("AI feedback is not configured");
-  }
-
-  const response = await client.chat.completions.create({
+  const response = await getClient().chat.completions.create({
     model: NAVIGATOR_MODEL,
     messages: [
       {
@@ -59,15 +60,10 @@ export async function getAttemptFeedback(attemptContext) {
     const score = Number(parsed.score);
 
     return {
-      feedback:
-        typeof parsed.feedback === "string" ? parsed.feedback : raw,
-      score:
-        Number.isInteger(score) && score >= 0 && score <= 10
-          ? score
-          : null,
+      feedback: typeof parsed.feedback === "string" ? parsed.feedback : raw,
+      score: Number.isInteger(score) && score >= 0 && score <= 10 ? score : null,
     };
   } catch {
-    // The model responded with text instead of valid JSON.
     return { feedback: raw, score: null };
   }
 }
