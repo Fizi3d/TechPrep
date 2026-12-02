@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { get, post, put, del } from '../api/client.js'
 import PageHeader from '../components/PageHeader.jsx'
 import { NEW_PLAN_SIZE } from '../constants/plans.js'
+import { detectSkills } from '../utils/detectSkills.js'
 
 const emptyJob = {
   title: '',
@@ -69,6 +70,17 @@ function JobsPage() {
       [e.target.name]: e.target.value
     })
   }
+
+  function handleDetectSkills() {
+  const detected = detectSkills(
+    `${form.title} ${form.content}`,
+    tags
+  )
+
+  setSelectedTags((previous) => [
+    ...new Set([...previous, ...detected])
+  ])
+}
 
   function handleTag(tagId) {
     if (selectedTags.includes(tagId)) {
@@ -386,13 +398,48 @@ function JobsPage() {
           </select>
         </label>
 
-        <div>
-          <h3>Skills and Topics</h3>
+        <div className="skill-detection-header">
+  <div>
+    <h3>Skills and Topics</h3>
 
-          <p className="muted">
-            Select the topics relevant to this job.
-          </p>
-        </div>
+    <p className="muted">
+      Detect skills from the job description or select them manually.
+    </p>
+  </div>
+
+  <button
+    type="button"
+    className="button button-secondary"
+    onClick={handleDetectSkills}
+    disabled={saving || !form.content.trim()}
+  >
+    Detect skills
+  </button>
+</div>
+
+{selectedTags.length > 0 && (
+  <div className="detected-skills">
+    <p className="muted">
+      {selectedTags.length} skills selected
+    </p>
+
+    <div className="tag-list">
+      {tags
+        .filter((tag) => selectedTags.includes(tag.id))
+        .map((tag) => (
+          <button
+            key={tag.id}
+            type="button"
+            className="selected-skill"
+            onClick={() => handleTag(tag.id)}
+            disabled={saving}
+          >
+            {tag.name} ×
+          </button>
+        ))}
+    </div>
+  </div>
+)}
 
         <div className="job-tag-picker">
           {tags.map((tag) => (
