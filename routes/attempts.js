@@ -2,6 +2,7 @@ import { Router } from "express";
 import pool from "../db.js";
 
 import requireAuth from "../middleware/requireAuth.js";
+import { getAttemptFeedback } from "../services/aiFeedback.js";
 
 // Practice attempts on prep plan items (T28). Mounted at /api, so the routes are
 //   GET    /api/plan-items/:itemId/attempts   attempts for one plan item, newest first
@@ -263,6 +264,82 @@ attemptsRouter.delete("/attempts/:attemptId", requireAuth, async (req, res) => {
     } catch (error) {
         console.error("Error deleting attempt:", error);
         return res.status(500).json({ error: "Could not delete attempt" });
+    }
+});
+
+
+
+// AI feedback for an attempt
+
+
+// Looks up an attempt the user owns, plus the question it's answering
+async function findOwnedAttemptWithQuestion(attemptId, userId) {
+    const result = await pool.query(
+        `SELECT a.id, a.status, a.notes, 
+            a.answer_text AS student_answer, -- Alias the student's answer
+            a.star_situation, a.star_task, a.star_action, a.star_result,
+            i.category,
+            q.question_text, q.answer_text, q.explanation
+        FROM attempts a
+        JOIN prep_plan_items i ON i.id = a.plan_item_id
+        JOIN questions q ON q.id = i.question_id
+        WHERE a.id = $1 AND a.user_id = $2`,
+        [attemptId, userId]
+    );
+    return result.rows[0] || null;
+}
+
+// POST /api/attempts/:attemptId/feedback
+// No body needed — feedback is generated from the attempt's saved notes/STAR answers.
+attemptsRouter.post("/attempts/:attemptId/feedback", requireAuth, async (req, res) => {
+    const attemptId = readId(req.params.attemptId);
+    if (!attemptId) {
+        return res.status(400).json({ error: "attemptId must be a positive whole number" });
+    }
+
+    try {
+        const attempt = await findOwnedAttemptWithQuestion(attemptId, req.user.id);
+        if (!attempt) {
+            return res.status(404).json({ error: "Attempt not found" });
+        }
+
+        // 1. Only check the student_answer column
+        if (!attempt.student_answer || !attempt.student_answer.trim()) {
+            return res.status(400).json({
+                error: "Please write and submit an answer before requesting feedback."
+            });
+        }
+
+        // 2. Pass only userAnswer to the AI service
+        const { feedback, score } = await getAttemptFeedback({
+            questionText: attempt.question_text,
+            answerText: attempt.answer_text, // The expected/reference answer from q.answer_text
+            explanation: attempt.explanation,
+            category: attempt.category,
+            userAnswer: attempt.student_answer // The student's written answer
+        });
+
+        // 3. Save the feedback
+        const result = await pool.query(
+            `UPDATE attempts
+            SET ai_feedback = $1, ai_score = $2, ai_feedback_at = CURRENT_TIMESTAMP
+            WHERE id = $3 AND user_id = $4
+            RETURNING ${ATTEMPT_COLUMNS}, ai_feedback, ai_score, ai_feedback_at`,
+            [feedback, score, attemptId, req.user.id]
+        );
+
+        return res.json({
+            message: "Feedback generated",
+            attempt: {
+                ...toAttempt(result.rows[0]),
+                aiFeedback: result.rows[0].ai_feedback,
+                aiScore: result.rows[0].ai_score,
+                aiFeedbackAt: result.rows[0].ai_feedback_at
+            }
+        });
+    } catch (error) {
+        console.error("Error generating attempt feedback:", error);
+        return res.status(502).json({ error: "Could not generate feedback right now" });
     }
 });
 
