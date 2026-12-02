@@ -122,3 +122,8 @@ CREATE TABLE IF NOT EXISTS user_answers (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (user_id, question_id)
 );
+
+ALTER TABLE attempts
+ADD COLUMN IF NOT EXISTS ai_feedback TEXT,
+ADD COLUMN IF NOT EXISTS ai_score INT CHECK (ai_score BETWEEN 0 AND 10),
+ADD COLUMN IF NOT EXISTS ai_feedback_at TIMESTAMP;
