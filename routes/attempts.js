@@ -12,12 +12,13 @@ import requireAuth from "../middleware/requireAuth.js";
 const attemptsRouter = Router();
 
 export const ATTEMPT_STATUSES = ["not_started", "in_progress", "solved"];
+export const ASSESSMENTS = ["correct", "partial", "incorrect"];
 export const MAX_TEXT_LENGTH = 10000;
 const STAR_FIELDS = ["situation", "task", "action", "result"];
 
 const ATTEMPT_COLUMNS = `id, plan_item_id, status, notes,
-    star_situation, star_task, star_action, star_result, created_at, updated_at`;
-
+    star_situation, star_task, star_action, star_result,
+    answer_text, assessment, created_at, updated_at`;
 function readId(value) {
     const id = Number(value);
     return Number.isInteger(id) && id > 0 ? id : null;
@@ -27,12 +28,15 @@ function toAttempt(row) {
     const star = STAR_FIELDS.some((field) => row[`star_${field}`] !== null)
         ? Object.fromEntries(STAR_FIELDS.map((field) => [field, row[`star_${field}`]]))
         : null;
+
     return {
         id: row.id,
         planItemId: row.plan_item_id,
         status: row.status,
         notes: row.notes,
         star,
+        answerText: row.answer_text,
+        assessment: row.assessment,
         createdAt: row.created_at,
         updatedAt: row.updated_at
     };
@@ -59,6 +63,28 @@ export function parseAttemptBody(body) {
         return { error: "Request body must be a JSON object" };
     }
     const columns = {};
+
+    if (body.answerText !== undefined) {
+    const answer = readText(body.answerText, "answerText");
+
+    if (answer.error) {
+        return { error: answer.error };
+    }
+
+    if (!answer.value) {
+        return { error: "Answer cannot be empty" };
+    }
+
+    columns.answer_text = answer.value;
+}
+
+if (body.assessment !== undefined) {
+    if (!ASSESSMENTS.includes(body.assessment)) {
+        return { error: "Invalid assessment" };
+    }
+
+    columns.assessment = body.assessment;
+}
 
     if (body.status !== undefined) {
         if (!ATTEMPT_STATUSES.includes(body.status)) {

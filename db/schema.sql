@@ -122,3 +122,15 @@ CREATE TABLE IF NOT EXISTS user_answers (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (user_id, question_id)
 );
+ALTER TABLE attempts
+ADD COLUMN IF NOT EXISTS answer_text TEXT;
+
+ALTER TABLE attempts
+ADD COLUMN IF NOT EXISTS assessment TEXT
+CHECK (
+    assessment IN (
+        'correct',
+        'partial',
+        'incorrect'
+    )
+);
